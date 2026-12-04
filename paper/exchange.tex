@@ -1,0 +1,195 @@
+\section{The Heisenberg exchange}\label{sec:exchange}
+Let $d=1$, $q=2$ and $K=\sum_a\sigma^a_0\sigma^a_1$. Theorem~\ref{thm:E} proves both exchange rigidity statements:
+\begin{enumerate}[label=(E\arabic*)]
+\item There is no nonempty open $U\subseteq\W_1$ with gapped-unique interactions dense in $U$ on which $\omega_h(K)$ is constant.
+\item[(E1$'$)] There is no nonempty open $U\subseteq\W_1$ on which $K$ is a flat direction.
+\end{enumerate}
+We use the notation of Section~\ref{sec:qubit}, now allowing the symmetric matrix $Q$ in $Q_{01}$ to have a trace. Modulo $\mathcal T_1$, write
+\[
+h=B_v+Q_{01}+D_w,\qquad Q=Q^{\mathsf T},\qquad K=I_{01}.
+\]
+These are twelve real coordinates: three each for $v,w$ and six for $Q$. Adding an element of $\mathcal T_1$ changes the energy by a constant and changes neither its minimizers nor its dynamics. Thus $\mathcal S_K$ is the inverse image of its image in $\W_1/\mathcal T_1$. To exclude interior it suffices to work in this twelve-dimensional coordinate space, using the displayed representatives for the energy $e$. Since $e(h+T)-e(h)$ does not depend on $h$ for $T\in\mathcal T_1$, a direction flat on a ball of these coordinates is flat on the open inverse image of that ball in $\W_1$. Put
+\[
+J_i=\sigma_i\times\sigma_{i+1},\quad m=\omega(\sigma_0),\quad j=\omega(J_0),\quad
+C_{ab}=\omega(\sigma^a_0\sigma^b_1),\quad T=\tfrac12(C+C^{\mathsf T}).
+\]
+Cross products retain the displayed factor order when their supports overlap.
+
+\begin{lemma}[Shared derivatives and fixed directions]\label{lem:exchange-gradient}
+At a differentiability point $h$ of $e$ on $\W_R$, every TI ground state $\omega$ satisfies $\omega(G)=De(h)[G]$ for $G\in\W_R$. The same holds on the coordinate space above; in particular $m=\nabla_v e$, $j=\nabla_w e$ and $De(h)[Q'_{01}]=\tr(TQ')$ for symmetric $Q'$. The Lipschitz function $e$ is differentiable almost everywhere. On an open ball, if its derivative along a fixed direction $G$ vanishes almost everywhere, then $G$ is flat there with slope zero.
+\end{lemma}
+\begin{proof}
+For a minimizer $\omega$ at $h$, the supporting inequality is
+\[
+e(h+sG)\le\omega(h+sG)=e(h)+s\omega(G).
+\]
+Taking derivatives from both signs of $s$ proves the first assertions. Rademacher's theorem applies because $e$ is Lipschitz in any fixed finite-dimensional coordinates. For the last assertion, the restriction of $e$ to each line parallel to $G$ is Lipschitz, hence absolutely continuous, and by Fubini's theorem almost every such line meets the null set where $De[G]=0$ fails in a null set. On such a line the derivative of the restriction vanishes almost everywhere, so the restriction is constant on the intersection with the ball. Approximate any parallel segment inside the ball by segments on these lines; continuity gives the same equality on the original segment.
+\end{proof}
+
+\begin{lemma}[A bilocal consequence of exchange stationarity]\label{lem:exchange-bilocal}
+At a differentiability point of $e$ in the twelve-dimensional coordinate space, if a TI ground state $\omega$ is stationary under $K$, then $m\times j=0$.
+\end{lemma}
+\begin{proof}
+The Pauli rule $\sigma^a\sigma^b=\delta_{ab}\one+i\sum_c\epsilon_{abc}\sigma^c$ gives
+\[
+\delta_K(\sigma_i^b)=i\sum_a[\sigma^a_{i-1}\sigma^a_i+\sigma^a_i\sigma^a_{i+1},\sigma^b_i]
+=2(J_{i-1}^b-J_i^b).
+\]
+The product rule, with factors in place, therefore gives for $r\ge1$
+\[
+\delta_K(\sigma_0\times\sigma_r)
+=2\bigl((J_{-1}-J_0)\times\sigma_r+\sigma_0\times(J_{r-1}-J_r)\bigr).
+\]
+Apply $\omega$, sum over $1\le r\le L$ and divide by two. Translation invariance gives $\omega(J_{-1}\times\sigma_r)=\omega(J_0\times\sigma_{r+1})$, so both differences telescope:
+\begin{equation}\label{eq:exchange-bilocal}
+0=\omega(J_0\times\sigma_{L+1}-\sigma_0\times J_L)
++\omega(\sigma_0\times J_0-J_0\times\sigma_1).
+\end{equation}
+For $A=\sigma_0$ and $B=\sigma_1$, contraction of the two epsilon tensors gives, component by component,
+\[
+\begin{aligned}
+\bigl(A\times(A\times B)\bigr)_k
+&=\sum_a A_aA_kB_a-\sum_a A_aA_aB_k=-2B_k+i(A\times B)_k,\\
+\bigl((A\times B)\times B\bigr)_k
+&=\sum_b A_bB_kB_b-\sum_b A_kB_bB_b=-2A_k+i(A\times B)_k.
+\end{aligned}
+\]
+Hence the contact term in \eqref{eq:exchange-bilocal} is $2\omega(\sigma_0-\sigma_1)=0$.
+
+Decompose $\omega=\int\eta\,d\mu(\eta)$ into ergodic TI states as in Section~\ref{sec:prelim}. Almost every $\eta$ minimizes $h$, and Lemma~\ref{lem:exchange-gradient} gives the same $m,j$ for all these components. Take the Ces\`aro mean of \eqref{eq:exchange-bilocal} in $L$. Mean clustering \eqref{eq:cluster} in each component and dominated convergence give
+\[
+0=\int\bigl(\eta(J_0)\times\eta(\sigma_0)-\eta(\sigma_0)\times\eta(J_0)\bigr)\,d\mu
+=j\times m-m\times j.
+\]
+Thus $m\times j=0$. Stationarity under $K$ was used only for $\omega$, not for its ergodic components.
+\end{proof}
+
+\begin{lemma}[Torque]\label{lem:exchange-torque}
+If a TI state is stationary under $h=B_v+Q_{01}+D_w$ and under $K$, with $Q$ symmetric, then $(v\times w)\cdot j=0$.
+\end{lemma}
+\begin{proof}
+Write $\mathscr C(G,F)=\sum_\ell[\tau_\ell(G),F]$, so $\delta_G(F)=i\mathscr C(G,F)$, and use $\equiv$ for equality modulo translation differences. We claim
+\begin{equation}\label{eq:exchange-torque-identity}
+\mathscr C(Q_{01},D_u)\equiv\mathscr C(K,D_{Qu}),\qquad
+\mathscr C(B_v,D_w)=2i(v\times w)\cdot J_0.
+\end{equation}
+For the first identity choose a right-handed eigenframe of $Q$. With $D_{e_3}=X_0Y_1-Y_0X_1$, the three overlapping bonds give
+\[
+\begin{aligned}
+\mathscr C(X_0X_1,D_{e_3})
+&=2i(Z_1-Z_0)+2i(X_0Z_1X_2-X_{-1}Z_0X_1),\\
+\mathscr C(Y_0Y_1,D_{e_3})
+&=2i(Z_1-Z_0)+2i(Y_0Z_1Y_2-Y_{-1}Z_0Y_1),\\
+\mathscr C(Z_0Z_1,D_{e_3})
+&=2i\bigl(Z_{-1}(X_0X_1+Y_0Y_1)-(X_0X_1+Y_0Y_1)Z_2\bigr).
+\end{aligned}
+\]
+The first two lines are translation differences. For $Q=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$ only the third line remains, multiplied by $\lambda_3$; it equals $\mathscr C(K,D_{Qe_3})$ modulo differences. Cyclic permutations give the other axes, and linearity in $u$ proves the claim. For the second identity, expand the two onsite overlaps using $[\sigma^a,\sigma^b]=2i\epsilon_{abc}\sigma^c$:
+\[
+[v\cdot\sigma_0+v\cdot\sigma_1,w\cdot(\sigma_0\times\sigma_1)]
+=2i(v\times w)\cdot(\sigma_0\times\sigma_1).
+\]
+Also $\mathscr C(D_w,D_w)\equiv0$: the summands with indices $\ell$ and $-\ell$ cancel after translating, and the index-zero summand vanishes. Stationarity and \eqref{eq:exchange-torque-identity} now yield
+\[
+0=\omega(\delta_h(D_w))=-2(v\times w)\cdot j+\omega(\delta_K(D_{Qw}))=-2(v\times w)\cdot j.
+\]
+\end{proof}
+
+\begin{lemma}[Lipschitz invariants of vector fields]\label{lem:exchange-fields}
+Let $f$ be Lipschitz on an open $V\subseteq\R^n$, and let $X,Y$ be smooth vector fields with $X\cdot\nabla f=Y\cdot\nabla f=0$ almost everywhere. Then $[X,Y]\cdot\nabla f=0$ almost everywhere, and $f$ is constant along integral curves of every smooth field in the $C^\infty(V)$-span of $X,Y,[X,Y]$.
+\end{lemma}
+\begin{proof}
+The weak derivatives of $f$ are locally bounded functions. A smooth field acts on distributions by $XT=\sum_a X^a\partial_aT$. The product rule gives
+\[
+X(YT)-Y(XT)=\sum_b\Bigl(\sum_a(X^a\partial_aY^b-Y^a\partial_aX^b)\Bigr)\partial_bT=[X,Y]T.
+\]
+Apply this to $T=f$, for which $Xf=Yf=0$ as distributions. The resulting $[X,Y]f$ is a locally bounded function and is zero almost everywhere. The same is true of $Zf$ for each field $Z$ in the stated span. In a smooth flow box for $Z$, the composition of $f$ with the flow coordinates is Lipschitz on smaller compact boxes, and its weak derivative along the flow coordinate is zero. Fubini and absolute continuity make it constant on almost every flow line. Continuity extends this to every line in the box, and overlapping flow boxes give constancy along every nonconstant integral curve.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}: empty interior]
+We use two cases already proved in the proof of Theorem~\ref{thm:C}: a nonzero $D_u$ (the case $v=0\ne w$) and $X_0X_1-Y_0Y_1$ (the case $Q\ne0$) cannot be flat on an open ball. Those cases do not use Theorem~\ref{thm:E}; only the final scalar-exchange step does.
+
+Suppose a ball in the twelve-dimensional coordinate space lies in $\mathcal S_K$. If $j=0$ at almost every differentiability point in this ball, Lemma~\ref{lem:exchange-gradient} makes each fixed $D_{e_a}$ flat there with slope zero, contrary to the first exclusion. Thus there is a differentiability point $h_0$ at which all minimizers share a nonzero current $j_0$. There is a neighbourhood on which every minimizer has nonzero current: otherwise minimizers $\omega_k$ of $h_k\to h_0$ with zero current would have a weak$^*$ limit minimizing $h_0$ with zero current, since
+\[
+|\omega_k(h_0)-e(h_0)|\le\|h_k-h_0\|+|e(h_k)-e(h_0)|\longrightarrow0.
+\]
+The condition $v\times w\ne0$ defines an open dense subset of the coordinate space. Shrinking to a ball $V$, we therefore have $j\ne0$ for every minimizer and $v\times w\ne0$ everywhere.
+
+All almost-everywhere statements below refer to Lebesgue measure on this twelve-dimensional ball $V$, including its six $Q$ coordinates. At each differentiability point choose a minimizer stationary under $K$. It is stationary under $h$ by Lemma~\ref{lem:stationary}. Lemmas~\ref{lem:exchange-bilocal} and~\ref{lem:exchange-torque} give, since $j\ne0$ makes $m$ parallel to $j$,
+\begin{equation}\label{eq:exchange-parallel}
+m\times j=0,\qquad (v\times w)\cdot j=(v\times w)\cdot m=0.
+\end{equation}
+On $V$ define fields with zero $Q$ component by
+\[
+L_u=(u\times v,u\times w,0),\qquad \mathsf X=(0,v\times w,0),\qquad \mathsf Y=(w\times v,0,0).
+\]
+By Lemma~\ref{lem:exchange-gradient}, $\mathsf Xe=j\cdot(v\times w)$ and $\mathsf Ye=-m\cdot(v\times w)$ at every differentiability point, so $\mathsf Xe=\mathsf Ye=0$ almost everywhere on $V$. Differentiating these polynomial fields gives
+\[
+[\mathsf X,\mathsf Y]=\bigl((v\times w)\times v,(v\times w)\times w,0\bigr)=L_{v\times w}.
+\]
+For a fixed axis $u$, put $\Delta=|v\times w|^2$. The frame decomposition $u=av+bw+c(v\times w)$ has smooth coefficients
+\[
+\begin{aligned}
+a&=\frac{|w|^2(u\cdot v)-(v\cdot w)(u\cdot w)}{\Delta},\\
+b&=\frac{|v|^2(u\cdot w)-(v\cdot w)(u\cdot v)}{\Delta},\qquad
+c=\frac{u\cdot(v\times w)}{\Delta}.
+\end{aligned}
+\]
+Consequently $L_u=a\mathsf X+b\mathsf Y+c[\mathsf X,\mathsf Y]$. Lemma~\ref{lem:exchange-fields}, applied on $V\subseteq\R^{12}$, implies that along every sufficiently small rotation $R$ about $u$ whose path stays in $V$,
+\begin{equation}\label{eq:exchange-rotations}
+e(B_{Rv}+Q_{01}+D_{Rw})=e(B_v+Q_{01}+D_w).
+\end{equation}
+The flows preserve $Q$. No differentiability assertion on an individual fixed-$Q$ slice is used.
+
+Fix any differentiability point $h\in V$ and a minimizing state $\omega$ stationary under $K$. Write $j=\nu n$ and $m=\mu n$, where $|n|=1$ and $\nu>0$. For $h_R=B_{Rv}+Q_{01}+D_{Rw}$, the trial energy of this same state satisfies
+\[
+f(R):=\omega(h_R)=(Rv)\cdot m+\omega(Q_{01})+(Rw)\cdot j\ge e(h_R)=e(h)=f(I).
+\]
+Differentiation of this explicit function at $I$ along any axis $u$ gives $u\cdot(v\times m+w\times j)=0$. Hence
+\begin{equation}\label{eq:exchange-trial-torque}
+v\times m+w\times j=0,\qquad \mu v_\perp+\nu w_\perp=0,
+\end{equation}
+where $\perp$ denotes projection onto $n^\perp$. For rotations $R$ about $n$, $f(R)=f(I)$ exactly. Thus $\omega$ also minimizes $h_R$ and is stationary under it by Lemma~\ref{lem:stationary}. Subtracting stationarity for $h$ gives stationarity under
+\[
+B_z-(\mu/\nu)D_z,\qquad z=(R-I)v,
+\]
+because \eqref{eq:exchange-trial-torque} gives $(R-I)w=-(\mu/\nu)(R-I)v$. Here $v_\perp\ne0$, since otherwise $w_\perp=0$, contradicting $v\times w\ne0$. For opposite small angles $\pm\theta$,
+\[
+z_\pm=(\cos\theta-1)v_\perp\pm\sin\theta(n\times v_\perp).
+\]
+These are independent and span $n^\perp$. By linearity $\omega$ is stationary under $B_z-(\mu/\nu)D_z$ for every $z\perp n$, including when $\mu=0$.
+
+Choose a unit $z\perp n$ and a right-handed orthonormal frame $(x,y,z)$. In this frame write $X=x\cdot\sigma$, $Y=y\cdot\sigma$, $Z=z\cdot\sigma$ and $p=(X+iY)/2$. The identities $p^2=0$, $[p,p^*]=Z$ and $[Z,p]=2p$ give
+\[
+D_z=2i(p_0p_1^*-p_0^*p_1),\qquad
+\mathscr C(B_z,p_0p_1)=4p_0p_1.
+\]
+For the chirality commutator the same-bond term is zero, and the left and right overlaps are respectively $-2ip_{-1}Z_0p_1$ and $2ip_0Z_1p_2$. Therefore
+\[
+\mathscr C(D_z,p_0p_1)=2i(p_0Z_1p_2-p_{-1}Z_0p_1)\equiv0.
+\]
+Stationarity under $B_z-(\mu/\nu)D_z$ and translation invariance imply $4i\omega(p_0p_1)=0$. Since
+\[
+4p_0p_1=X_0X_1-Y_0Y_1+i(X_0Y_1+Y_0X_1),
+\]
+we get $x^{\mathsf T}Tx=y^{\mathsf T}Ty$ and $x^{\mathsf T}Ty=0$. Take $x=n$ and every unit $y\in n^\perp$, with $z=n\times y$. Then $n^{\mathsf T}Tn=y^{\mathsf T}Ty$ and $n^{\mathsf T}Ty=0$ for every such $y$. Polarization on $n^\perp$ yields $T=cI$.
+
+This holds at every differentiability point of $e$ in $V$. In particular, in the fixed laboratory frame,
+\[
+De(h)[X_0X_1-Y_0Y_1]=T_{11}-T_{22}=0
+\]
+almost everywhere on $V$. Lemma~\ref{lem:exchange-gradient} makes $X_0X_1-Y_0Y_1$ flat on $V$, contradicting the spin-two case of Theorem~\ref{thm:C}. Thus $\mathcal S_K$ has empty interior.
+\end{proof}
+
+\begin{proof}[Closedness and the consequences in Theorem~\ref{thm:E}]
+Let $h_k\to h$ in $\W_1$ and let $\omega_k$ be TI ground states of $h_k$ stationary under $K$. Compactness and metrizability of the TI state space give a weak$^*$ convergent subsequence with limit $\omega$. The energy estimate used above gives $\omega(h)=e(h)$, and for each local $A$ the local operator $\delta_K(A)$ satisfies $\omega(\delta_K(A))=\lim_k\omega_k(\delta_K(A))=0$. Thus $h\in\mathcal S_K$. The set is closed and has empty interior, hence is nowhere dense. If $K$ were flat on an open $U$, Lemma~\ref{lem:flat}(b) would put $U\subseteq\mathcal S_K$. A plateau implies flatness by Lemma~\ref{lem:flat}(a). This proves (E1$'$) and (E1).
+\end{proof}
+
+\begin{remark}
+The proof uses the energy in three places: the shared gradient at differentiability points, the minimizing ergodic components, and the trial-energy inequality. These avoid the obstruction that the tracial state is stationary under every interaction. The conclusion is that $\mathcal S_K$ is closed and nowhere dense. The plateau question remains open for $q\ge3$, for $R\ge2$, for observables outside $\W_R$, and in $d\ge2$; determining the full state-dependent space of stationary interactions is also a stronger question.
+\end{remark}
+
+\begin{samepage}
+\section*{How this work was done}
+The authors directed a combination of AI models, used to develop the proofs, to write and run the exact computations and to search the literature.
+\end{samepage}

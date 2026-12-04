@@ -1,0 +1,102 @@
+\section{No protected onsite quantity}\label{sec:onsite}
+This section proves Theorem~\ref{thm:B} in three steps. A flat onsite direction makes the TI ground states over a smaller open set invariant under all uniform onsite unitaries and stationary under the two-site interactions whose $U(q)$-average vanishes (Proposition~\ref{prop:first}). These invariances make every two-site marginal tracial (Proposition~\ref{prop:pairs}). Stationarity under all two-site interactions then makes the marginal on the whole box tracial (Proposition~\ref{prop:clifford}), and the tracial state is not a ground state of a generic interaction.
+
+\subsection{Invariance from a flat onsite direction}
+For a two-site Hermitian $G$ on $\{0,v\}$ let $\overline G=\int\Gamma_u(G)\,du$ be its average over the Haar measure of $U(q)$. The commutant of $\{u\otimes u\}$ is spanned by $1$ and the swap $\swap$, so $\overline G=a+b\swap$ with $a,b$ fixed by $\tr G$ and $\tr(G\swap)$; thus $\overline G=0$ exactly when $\tr G=\tr(G\swap)=0$. We call a displacement $v\ne0$ \emph{allowed} if $v\in\cB-\cB$, that is, if $\{0,v\}$ fits in a translate of the box; then every two-site observable on $\{0,v\}$ belongs to $\W_R$ after translation.
+
+\begin{proposition}\label{prop:first}
+Let a non-scalar onsite $O$ be flat on an open set $U\subseteq\W_R$, and let $U_1$ and $\cF$ be as in Lemma~\ref{lem:orbit}. Every TI ground state $\omega$ of every $h\in U_1$ is invariant under every $\Gamma_u$ and stationary under every two-site $G$ at an allowed displacement with $\overline G=0$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:orbit}, $\omega(\Gamma_u(O))=t$ for all $u$, and averaging over $u$ gives $t=\tr(O)/q$. Put $O'=O-t\ne0$, traceless. The complex span of $\{uO'u^*\}$ is a nonzero subspace of $\mathfrak{sl}_q(\C)$ invariant under the adjoint action of $SU(q)$, hence under $\Ad\mathfrak{sl}_q(\C)$; it is an ideal of a simple Lie algebra and so equals $\mathfrak{sl}_q(\C)$. Therefore $\omega(A)=0$ for every traceless onsite $A$, at every $h\in U_1$. Every traceless onsite $A$ thus lies in $\cF$, is flat on $U_1$, and by Lemma~\ref{lem:flat}(b) every $\omega$ is stationary under $A$. The dynamics of $A$ is $\alpha^A_t=\Gamma_{\exp(itA)}$, and these unitaries generate $U(q)$ modulo phases, so $\omega$ is $\Gamma$-invariant. For a two-site $G$ with $\overline G=0$ we then have $\omega(\Gamma_u(G))=\omega(\overline G)=0$ for all $u$, so $G\in\cF$ and $\omega$ is stationary under $G$.
+\end{proof}
+
+\subsection{Two-site marginals}
+\begin{proposition}\label{prop:pairs}
+Let $\omega$ be a state on $\cA$ that is invariant under every $\Gamma_u$ and stationary under every two-site $G$ on $\{0,v\}$ with $\overline G=0$. Then the marginal of $\omega$ on $\{0,v\}$ is the normalized trace.
+\end{proposition}
+The line $\{jv:j\in\Z\}$ carries a copy of the chain algebra, with $jv$ playing the role of site $j$. For $A$ supported on the line, the only terms $\tau_x(G)$ of $\delta_G$ that fail to commute with $A$ have $x$ or $x+v$ on the line, hence both; so $\delta_G^n(A)$ is computed by the chain interaction $G$ between neighbours. The restriction of $\omega$ to the line is therefore a chain state that is invariant under every uniform onsite unitary and stationary under every nearest-neighbour $G$ with $\overline G=0$, and sites $0$ and $v$ are neighbours. Proposition~\ref{prop:pairs} follows from the next two lemmas.
+
+\begin{lemma}[Qubits]\label{lem:qubit-pairs}
+Let $q=2$ and let $\omega$ be a state on the chain, invariant under every $\Gamma_u$ and stationary under $K_{xy}=X_0Y_1$. Then $\omega$ is invariant under conjugation by $\bigotimes_{j\ \mathrm{odd}}u$ for every $u\in SU(2)$; in particular its marginal on $\{0,1\}$ is tracial.
+\end{lemma}
+\begin{proof}
+Note that $\overline{K_{xy}}=0$ since $\tr(X\otimes Y)=\tr(XY)=0$. We use the Jordan--Wigner representation in the form of Araki \cite[Section~2]{araki}: there is a $C^*$-algebra $\hat\cA\supseteq\cA$ containing self-adjoint unitaries $a_j,b_j$, $j\in\Z$, with the canonical anticommutation relations $\{a_j,a_k\}=\{b_j,b_k\}=2\delta_{jk}$, $\{a_j,b_k\}=0$, whose products of two are local spin operators: for $j<k$, with $\zeta_{jk}=Z_{j+1}\cdots Z_{k-1}$,
+\begin{equation}\label{eq:jw}
+\begin{gathered}
+a_ja_k=-iY_j\zeta_{jk}X_k,\qquad b_jb_k=iX_j\zeta_{jk}Y_k,\qquad a_jb_j=iZ_j,\\
+a_jb_k=-iY_j\zeta_{jk}Y_k,\qquad b_ja_k=iX_j\zeta_{jk}X_k.
+\end{gathered}
+\end{equation}
+These generate the even part $\cA_+$ of $\cA$ for the $\pi$-rotation $\Gamma_Z$. In particular $X_jY_{j+1}=-ib_jb_{j+1}$, so $\delta_{K_{xy}}$ fixes every $a_j$ and acts on the $b$'s by $\delta_{K_{xy}}(b_k)=2(b_{k-1}-b_{k+1})$, as follows from the anticommutation relations. This is the generator of the Bogoliubov flow $\beta_t(a_j)=a_j$, $\beta_t(b_k)=\sum_mj_m(t)b_{k+m}$ with
+\[
+j_m(t)=\frac1{2\pi}\int_0^{2\pi}e^{-4it\sin\theta-im\theta}\,d\theta=(-1)^mJ_m(4t),
+\]
+real, with $\sum_mj_m(t)^2=1$, and $j_m(t)\to0$ as $|t|\to\infty$ for each $m$. Both $\alpha^{K_{xy}}_t$ and $\beta_t$ are given on even local monomials by the same convergent power series for small $t$ (Lemma~\ref{lem:analytic}), hence agree on $\cA_+$.
+
+For real $f\in\ell^2(\Z)$ write $b(f)=\sum f_mb_m$, so $\|b(f)\|=\|f\|$ and $\{b(f),b(g)\}=2\langle f,g\rangle$. Let $B=b_{k_1}\cdots b_{k_{\mathsf m}}$ with distinct $k_i$ and $\mathsf m$ odd; then $\beta_s(B)=b(f_1^s)\cdots b(f_{\mathsf m}^s)$ with unit vectors $f_i^s$, and $\langle f_i^s,f_j^t\rangle=j_{k_i-k_j}(t-s)$ by the group property of the orthogonal one-particle evolution. Moving each factor of $\beta_t(B)$ through each factor of $\beta_s(B)^*$ gives the sign $(-1)^{\mathsf m^2}=-1$ and at most $\mathsf m^2$ correction terms, each containing one anticommutator, so
+\[
+\bigl\|\{\beta_s(B)^*,\beta_t(B)\}\bigr\|\le\err(t-s):=2\mathsf m^2\max_{i,j}|j_{k_i-k_j}(t-s)|,
+\]
+with $\err\le2\mathsf m^2$ and $\err(r)\to0$ as $|r|\to\infty$. For $\langle B\rangle_T=T^{-1}\int_0^T\beta_t(B)\,dt$,
+\[
+\|\langle B\rangle_T\|^2\le\bigl\|\langle B\rangle_T^*\langle B\rangle_T+\langle B\rangle_T\langle B\rangle_T^*\bigr\|\le T^{-2}\int_0^T\!\!\int_0^T\err(t-s)\,ds\,dt\longrightarrow0 .
+\]
+Now let $a_S$ be a product of distinct $a$'s such that $a_SB$ is even. Stationarity gives $\omega(a_SB)=\omega(a_S\beta_t(B))$ for all $t$, hence $\omega(a_SB)=\omega(a_S\langle B\rangle_T)$, and $|\omega(a_SB)|\le\|\langle B\rangle_T\|\to0$. So $\omega$ vanishes on every even monomial with an odd number of $b$'s, and $\omega\circ\gamma=\omega$ on $\cA_+$ for the automorphism $\gamma$ with $\gamma(a_j)=a_j$, $\gamma(b_j)=-b_j$.
+
+On $\cA_+$, $\gamma=\Gamma_X\circ\Pi_Z$, where $\Pi_Z$ is conjugation by $\bigotimes_{j\ \mathrm{odd}}Z_j$: by \eqref{eq:jw}, $\Gamma_X$ changes the sign of every $Y$ and $Z$ and $\Pi_Z$ that of $X$ and $Y$ at odd sites, so $a_ja_k$, $b_jb_k$, $a_jb_k$, $b_ja_k$ and $a_jb_j$ acquire the signs $(-1)^{k-j}(-1)^{j+k}=1$, $1$, $-1$, $-1$ and $-1$, which are those of $\gamma$. Both sides vanish on odd elements, since $\omega$ is $\Gamma_Z$-invariant. Hence $\omega\circ\Gamma_X\circ\Pi_Z=\omega$, and with $\Gamma_X$-invariance, $\omega\circ\Pi_Z=\omega$. Conjugating by $\Gamma_u$ gives invariance under conjugation by $(uZu^*)$ on all odd sites, that is, under $\pi$-rotations about every axis on the odd sites; their products give every rotation, and composing with uniform rotations gives independent rotations on the even sites. The marginal on $\{0,1\}$ then commutes with all $u\otimes w$ and is a multiple of the identity.
+\end{proof}
+
+\begin{lemma}[$q\ge3$]\label{lem:qudit-pairs}
+Let $q\ge3$ and let $\omega$ be a state on the chain, invariant under every $\Gamma_u$ and stationary under every nearest-neighbour $G$ with $\overline G=0$. Then the marginal of $\omega$ on $\{0,1\}$ is tracial.
+\end{lemma}
+\begin{proof}
+Fix a two-dimensional subspace $S\subseteq\C^q$ with projection $P$ and put $P^\perp=1-P$. Below, $A,B$ denote traceless Hermitian operators on $S$, extended by zero on the range of $P^\perp$; we write $X,Y,Z$ for the Pauli matrices of $S$ in this sense. The interactions $P^\perp\otimes A$ and $A\otimes B$ with $\tr(AB)=0$ have zero average, because their traces and swap traces $\tr(P^\perp A)$, $\tr(AB)$ vanish; so $\omega$ is stationary under them. All operators used below commute with every $P_x$ and $P^\perp_x$, so the configuration of sites in $S$ is conserved.
+
+For $j\ge1$ let $\Pi^j_x=P^\perp_{x-j}P_{x-j+1}\cdots P_x$, the projection on the event that site $x$ lies in $S$ and the nearest site to its left outside $S$ is $x-j$; we then say that $x$ has depth $j$. Let $\Phi_j(A)=\sum_x\Pi^j_xA_x$; its terms commute, so its dynamics is conjugation by $\prod_x(1-\Pi^j_x+\Pi^j_xe^{i\theta A_x})$, which rotates exactly the sites of depth $j$. We show by induction that $\omega$ is stationary under $\Phi_j(A)$ for all $j$ and $A$. For $j=1$, $\Phi_1(A)=\sum_xP^\perp_{x-1}A_x$. Assume the claim for $j$, and let $\gamma_j$ be the dynamics of $\Phi_j(Z)$ at time $\pi/2$, which preserves $\omega$; in each configuration it conjugates by $Z$ the sites of depth $j$. It maps $\sum_xX_xZ_{x+1}$ to $\sum_x(1-2\Pi^j_x)X_xZ_{x+1}$, so by the closure properties of Section~\ref{sec:prelim} $\omega$ is stationary under $\sum_x\Pi^j_xX_xZ_{x+1}$, whose terms couple a site of depth $j$ to one of depth $j+1$. Conjugating by uniform rotations of $S$ and by rotations of the depth-$j$ sites, and taking linear combinations, gives stationarity under $\sum_x\Pi^j_xA_xB_{x+1}$ for all $A,B$. In the bracket of $\sum_x\Pi^j_xX_xX_{x+1}$ with $\sum_y\Pi^j_yX_yY_{y+1}$ the terms with $|x-y|\ge2$ commute, those with $|x-y|=1$ vanish because $\Pi^j_xP_{x+1}\Pi^j_{x+1}=0$, and $x=y$ leaves $2i\sum_x\Pi^j_xP_{x+1}Z_{x+1}=2i\Phi_{j+1}(Z)$. Uniform rotations of $S$ give $\Phi_{j+1}(A)$ for all $A$.
+
+The Haar average $T_n$ of $P^{\otimes n}$ over $u^{\otimes n}$ commutes with $U(q)$ and with permutations, so by Schur--Weyl duality it acts on the isotypic component of a Young diagram $\lambda$ as the scalar $\dim V^2_\lambda/\dim V^q_\lambda$, the ratio of the dimensions of the irreducible representations of $GL_2$ and $GL_q$ with diagram $\lambda$ (zero if $\lambda$ has more than two rows) \cite[Lecture~6]{fh}. In the Weyl dimension formula every factor of the ratio $\dim V^q_\lambda/\dim V^2_\lambda$ is at least one and the factor for the pair of rows $(1,3)$ is $(\lambda_1+2)/2\ge(n/2+2)/2$. Hence $\omega(P_1\cdots P_n)=\omega(T_n)\le4/(n+4)$.
+
+Let $F$ act on $S\otimes S$ at sites $0,1$. Since $P_0=\sum_{j=1}^n\Pi^j_0+P_{-n}\cdots P_0$, we get $\omega(F)=\sum_{j\le n}\omega(\Pi^j_0F)+O(\|F\|/n)$. On the range of $\Pi^j_0P_1$ site $0$ has depth $j$ and site $1$ depth $j+1$, so the depth-$j$ and depth-$(j+1)$ rotations act there as $u\otimes1$ and $1\otimes w$ and fix $\Pi^j_0$. The positive functional $F\mapsto\omega(\Pi^j_0F)$ on $\mathrm{End}(S\otimes S)$ is therefore invariant under conjugation by $SU(2)\otimes SU(2)$, which acts irreducibly, so it is $c_j\tr F$. Letting $n\to\infty$, $\omega(F)=c\tr F$ on $\mathrm{End}(S\otimes S)$. The marginal $\rho$ on $\{0,1\}$ commutes with $u\otimes u$, so $\rho=\alpha+\beta\swap$, and $\tr(\rho F)=\alpha\tr F+\beta\tr(\swap F)$ for such $F$. As the swap of $S\otimes S$ is not scalar, $\beta=0$.
+\end{proof}
+
+\subsection{The whole box}
+Write $q=p_1\cdots p_m$ as a product of primes and $\C^q=\bigotimes_f\C^{p_f}$. On $\C^p$ let $X|k\rangle=|k+1\rangle$, $Z|k\rangle=\xi^k|k\rangle$ with $\xi=e^{2\pi i/p}$, and $W(a,b)=X^aZ^b$ for $(a,b)\in\F_p^2$. Then $W(a,b)W(a',b')=\xi^{ba'-ab'}W(a',b')W(a,b)$. Products over the factors and over the sites of the box of such operators form an orthogonal basis of $\cA_\cB$, so a state has tracial marginal on $\cB$ exactly when all non-identity words have expectation zero. The Fourier matrix $F|k\rangle=p^{-1/2}\sum_l\xi^{kl}|l\rangle$ satisfies $FXF^*=Z$, $FZF^*=X^{-1}$, acting on exponents by $(a,b)\mapsto(-b,a)$, and a diagonal phase gate acts by a shear; together they realize all of $SL(2,p)$ on the exponents of one factor, up to phases.
+
+\begin{proposition}\label{prop:clifford}
+Let $\omega$ be a TI state on $\Z^d$, invariant under every $\Gamma_u$ and stationary under every two-site Hermitian $G$ at every allowed displacement. Then the marginal of $\omega$ on $\cB$ is tracial.
+\end{proposition}
+\begin{proof}
+Let $W$ be a non-identity word on $\cB$ and suppose $\omega(W)\ne0$. Choose a prime factor $f$, of dimension $p$, in which $W$ has a non-identity letter, and let $(a_x,b_x)$ be the exponents of its letters in that factor. If only one site $x$ carries a non-identity letter in factor $f$, averaging over the unitaries of factor $f$ alone, applied at every site, replaces that letter by its normalized trace, zero, so $\omega(W)=0$. Otherwise choose a linear functional $\ell$ taking distinct values on the occupied sites, let $L$ and $H$ be its minimizer and maximizer, and $v=H-L$, an allowed displacement. If two occupied sites differ by $kv$ with $k\in\Z\setminus\{0\}$, then $|k||\ell(v)|$ is at most the range $\ell(v)$ of $\ell$ on the occupied sites, so $|k|=1$ and the sites are $L,H$. Thus each coset $x+\Z v$ contains at most one occupied site, except the coset of $L$, which contains exactly $L$ and $H=L+v$.
+
+On each coset write the exponents as Laurent polynomials $a(z),b(z)$ over $\F_p$ in the position along $v$. Let $C_v=\prod_x\mathrm{CZ}_{x,x+v}$ with $\mathrm{CZ}=\sum_{k,l}\xi^{kl}|k\rangle\langle k|\otimes|l\rangle\langle l|$ in factor $f$; conjugation by it sends $X_x\mapsto Z_{x-v}X_xZ_{x+v}$ and fixes $Z_x$. It is the dynamics at time $2\pi/p$ of the two-site interaction $N\otimes N$, $N=\sum_kk|k\rangle\langle k|$, so it preserves $\omega$. Let $\gamma$ be conjugation by $F$ in factor $f$ at every site, then by $C_v^{-1}$, then the translation by $v$. It preserves $\omega$ and acts on the exponents in factor $f$ of every coset by
+\[
+S=z\begin{pmatrix}0&-1\\1&z+z^{-1}\end{pmatrix},
+\]
+and on the other factors as the translation. The sign matters: with $C_v$ in place of $C_v^{-1}$ the matrix has eigenvalues $-1$ and $-z^2$ and the exponents below do not stabilize. Here $S$ has eigenvalues $1$ and $z^2$, and $S^n=P_0+z^{2n}(1-P_0)$ with
+\[
+P_0\begin{pmatrix}a\\b\end{pmatrix}=\frac1{1-z^2}\begin{pmatrix}-zc\\c\end{pmatrix},\qquad c=za+b,
+\]
+expanded as power series in $z$; this holds in every characteristic. The commutation exponent of words with exponents $(a,b)$ and $(a',b')$ on a coset is the constant term $\CT[\bar b a'-\bar ab']$, where $\bar a(z)=a(z^{-1})$. As $n\to\infty$ the coefficients of $S^n(a,b)$ at the finitely many positions of the support of $(a,b)$ become those of $P_0(a,b)$, so the exponent between $W$ and $\gamma^n(W)$ on the coset becomes
+\[
+-\CT\Bigl[\frac{z\bar cc}{1-z^2}\Bigr]=-\sum_{i>j,\ i-j\ \mathrm{odd}}c_ic_j=-\Bigl(\sum_{i\ \mathrm{even}}c_i\Bigr)\Bigl(\sum_{i\ \mathrm{odd}}c_i\Bigr),
+\]
+using $z\bar c=\bar a+z\bar b$. A coset with one occupied site $x$ has $c$ with coefficients $b_x,a_x$ in two consecutive positions and contributes $-a_xb_x$; the coset of $L$ has coefficients $b_L,\ a_L+b_H,\ a_H$ and contributes $-(b_L+a_H)(a_L+b_H)$. Letters in the other factors are eventually translated away from $W$. Hence for $j-i$ large, $\gamma^i(W)$ and $\gamma^j(W)$ commute up to $\xi^{-E}$ with
+\[
+E=\sum_xa_xb_x+a_La_H+b_Lb_H\in\F_p .
+\]
+
+Uniform onsite Clifford unitaries in factor $f$ preserve $\omega$ and replace the letters by $g(a_x,b_x)$ for any $g\in SL(2,p)$, multiplying $W$ by a phase. We choose $g$ with $E\ne0$. For odd $p$, write the rows of $g$ as covectors $\mathsf A,\mathsf B$ and $Q(\mathsf A)=(\mathsf A\cdot v_L)(\mathsf A\cdot v_H)$, $v_x=(a_x,b_x)$. Then $E=\sum_x(\mathsf A\cdot v_x)(\mathsf B\cdot v_x)+Q(\mathsf A)+Q(\mathsf B)$. If $E$ vanished for all $g$, comparing $g$ with the frame of rows $(\mathsf B,-\mathsf A)$ would give $Q(\mathsf A)+Q(\mathsf B)=0$, and replacing $\mathsf B$ by $\mathsf B+s\mathsf A$, a polynomial of degree at most two in $s\in\F_p$ vanishing identically, whose $s^2$ coefficient $Q(\mathsf A)$ must vanish; so $Q(\mathsf A)=0$ for all $\mathsf A\ne0$, impossible since the two lines $\mathsf A\cdot v_L=0$ and $\mathsf A\cdot v_H=0$ do not cover $\F_p^2$. For $p=2$, invariance under the uniform $\pi$-rotations of factor $f$ and $\omega(W)\ne0$ force the numbers of letters $X$, $Y$, $Z$ to have a common parity $\pi$, which is preserved by permutations of the axes and equals $\sum_xa_xb_x$, the parity of the number of $Y$'s. The endpoint term $a_La_H+b_Lb_H$ equals $0$ for letters $(Y,Y)$ or $(X,Z)$ and $1$ for $(X,X)$ or $(Y,X)$, so a permutation of the axes, realized by Clifford unitaries, makes $E=\pi+(1+\pi)=1$.
+
+With this frame let $V_n$ be the GNS representative of $\gamma^{nk}(W)$ for a large fixed $k$, so that $V_iV_j=\zeta V_jV_i$ for $i<j$ with $\zeta=\xi^{-E}\ne1$, and $\langle\Omega,V_n\Omega\rangle=\omega(W)\ne0$ for all $n$. Then $V_jV_i^*=\zeta V_i^*V_j$ for $i<j$. Let $V$ be the weak-operator limit of a subnet $(V_{j_\mu})$. Fixing $i$ and passing to the limit in $j$ gives $VV_i^*=\zeta V_i^*V$, and passing to the limit in $i$ along the same subnet gives $VV^*=\zeta V^*V$. Both sides are positive and $\zeta\ne1$ has modulus one, so $V=0$, contradicting $\langle\Omega,V\Omega\rangle=\omega(W)\ne0$.
+\end{proof}
+
+\begin{corollary}\label{cor:tracial}
+Let $d\ge1$. A TI state invariant under every uniform onsite unitary and stationary under every translation-invariant two-site Hamiltonian, at every displacement, is the tracial state $\varpi$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:clifford} with boxes of every size.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+Let a non-scalar onsite $O$ be flat on $U$, and let $U_1$, $\cF$ be as in Lemma~\ref{lem:orbit}. By Propositions~\ref{prop:first} and~\ref{prop:pairs}, every TI ground state of every $h\in U_1$ is $\Gamma$-invariant and has tracial marginals on $\{0,v\}$ for every allowed $v$. Every traceless two-site observable at an allowed displacement, and each of its rotations, therefore has expectation zero at all these states; it lies in $\cF$, is flat on $U_1$, and all these states are stationary under it (Lemma~\ref{lem:flat}(b)). By Proposition~\ref{prop:clifford} their marginals on $\cB$ are tracial, so $e(h)=\varpi(h)$ and $\varpi$ is a TI ground state of every $h\in U_1$. By Lemma~\ref{lem:trace} the function $\phi\mapsto\omega_\phi(h)$ is then constant for every $h\in U_1$. But for $h\in U_1$ and a traceless non-zero onsite $A$ with $h+A\in U_1$, the difference $\omega_\phi(h+A)-\omega_\phi(h)=L^{-d}\sum_x\phi_x(A)$ is not constant. This contradiction proves the theorem; the statement about plateaus follows from Lemma~\ref{lem:flat}(a). \qed

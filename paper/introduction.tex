@@ -1,0 +1,94 @@
+\section{Can a ground-state expectation be protected without symmetry?}\label{sec:intro}
+Take a translation-invariant quantum spin system with a finite-range interaction $h$ and a local observable $O$. As $h$ moves through the space of all interactions of a fixed range, the expectation of $O$ in the translation-invariant ground state generally moves too. Can it stay exactly constant on an open set of interactions when no symmetry is imposed? Symmetry produces such plateaus: if every interaction commutes with the spin flip, the magnetization of the unique ground state is zero on the whole set. Without symmetry one expects nothing to be protected.
+
+The question matters for three reasons. A plateau would be a local property of ground states that survives every small change of the interaction, a protected quantity without a symmetry. It would also mean that an open family of ground states satisfies a common linear relation on a finite region, which bears on reconstructing a Hamiltonian from its ground state; the known results there are for finite systems~\cite{qr,cc,bal}. Finally, at positive temperature the pressure is strictly convex along the field conjugate to an observable, because equilibrium states see every local configuration; for classical translation-invariant Gibbs measures this strict convexity is what shows that no open ball of finite-range interactions carries an undecidable threshold readout \cite[Theorem~B]{wfe}. Ground states need not see every local configuration: frustration-free ground states and matrix-product states have exact local zeros, and the positive-temperature argument breaks down.
+
+We answer the question in several settings. For a generic interaction on a chain, of any local dimension and range, every translation-invariant ground state has a positive-definite reduced density matrix on every interval, and the same holds in the plane on finite subsets of two parallel horizontal, vertical or diagonal lines (Theorem~\ref{thm:A}). Exact local zeros on these supports are therefore non-generic, and a positive observable there cannot have its expectation pinned at zero on an open set. In every dimension, for every local dimension and range, the ground-energy density is never affine along a non-scalar onsite direction on an open set of interactions; hence no onsite expectation is protected, with no assumption of a gap or of a unique ground state (Theorem~\ref{thm:B}). On the nearest-neighbour qubit chain no non-trivial nearest-neighbour observable is flat or has a plateau on an open set (Theorem~\ref{thm:C}); the exchange case is excluded by Theorem~\ref{thm:E}. Near the product ground state exact perturbative computations exclude plateaus for further classes of observables (Theorem~\ref{thm:D}).
+
+The general plateau question stays open for $q\ge3$, for $R\ge2$, for observables outside $\W_R$, and in $d\ge2$. Theorem~\ref{thm:D} imports analyticity at the product state from convergent cluster expansions, and its five-site case rests on a rank computation carried out in exact arithmetic by two independent programs. In the plane, faithfulness is proved only on two-line supports.
+
+\subsection{Setting}
+Let $d\ge1$ and $q\ge2$. Each site of $\Z^d$ carries $\C^q$; $\cA$ is the quasi-local algebra, $\cA_\Lambda$ the algebra of a finite region $\Lambda$, $\cA_\loc=\bigcup_\Lambda\cA_\Lambda$, and $\tau_x$ the translations. For $R\ge1$ let $\cB=\{0,\dots,R\}^d$ and let $\W_R$ be the real vector space of Hermitian elements of $\cA_\cB$. An element $h\in\W_R$ is an interaction with formal Hamiltonian $\sum_x\tau_x(h)$. Every onsite term and every nearest-neighbour coupling belongs to $\W_R$; for $d=1$ and $R=1$, $\W_1$ is the space of nearest-neighbour interactions. A \emph{translation-invariant (TI) ground state} of $h$ is a TI state $\omega$ minimizing the energy density $\omega(h)$, and
+\[
+ e(h)=\min\{\omega(h):\ \omega\ \text{a TI state}\}
+\]
+is the ground-energy density. A state $\omega$ is \emph{stationary} for $h$ if $\omega\circ\alpha^h_t=\omega$ for the dynamics $\alpha^h$ of $h$ (Section~\ref{sec:prelim}); TI ground states are stationary (Lemma~\ref{lem:stationary}).
+
+\begin{definition}\label{def:plateau}
+A local observable $O$ is \emph{trivial} if $\omega(O)$ is the same for every TI state $\omega$; for $d=1$ this holds exactly when $O$ is a constant plus a sum of translation differences $\tau_{x}(A)-A$ (Lemma~\ref{lem:anchored}). An interaction $h$ is \emph{gapped-unique} if it has exactly one TI ground state $\omega_h$ and the Hamiltonian of $\omega_h$ in its GNS representation has a spectral gap above zero. A local observable $O$ has a \emph{plateau} on a nonempty open set $U\subseteq\W_R$ if gapped-unique interactions are dense in $U$ and $\omega_h(O)$ takes one value at all of them. An element $O\in\W_R$ is a \emph{flat direction} on $U$, with slope $t$, if $e(h+sO)=e(h)+st$ whenever the segment from $h$ to $h+sO$ lies in $U$.
+\end{definition}
+
+A trivial observable has a plateau on every open set; the question is whether anything else can. For $O\in\W_R$ a plateau implies flatness (Lemma~\ref{lem:flat}), so excluding flat directions is the stronger statement.
+
+\subsection{Results}
+The first theorem says that exact local zeros of stationary states are non-generic.
+\begin{mainthm}[Generic local faithfulness]\label{thm:A}
+Let $q\ge2$ and $R\ge1$. For $d=1$ and every $k\ge1$ there is a nonzero real polynomial $P_k$ on $\W_R$ such that, whenever $P_k(h)\ne0$, every TI stationary state of $h$, in particular every TI ground state, has a positive-definite reduced density matrix on every interval of $k$ sites. For $d=2$ the same holds for every finite set contained in the union of two parallel horizontal, vertical or diagonal lattice lines, at any separation.
+\end{mainthm}
+
+Off the countable union of the zero sets of the $P_k$, a residual set of full measure, all interval marginals are positive definite. Section~\ref{sec:faithful} draws the consequences: for generic $h$ on the chain no TI ground state is annihilated by a nonzero local operator (in the plane, by one supported on two parallel lines), so none has a frustration-free parent term with zero expectation and none is a matrix-product state of finite bond dimension; and if $O-t\ge0$ with $O\ne t$ on such a support, the interactions having a TI ground state with $\omega(O)=t$ lie in a proper real algebraic set (Corollary~\ref{cor:A}).
+
+The second theorem excludes protected onsite quantities.
+\begin{mainthm}[No flat onsite direction]\label{thm:B}
+Let $d\ge1$, $q\ge2$, $R\ge1$, and let $O$ be a non-scalar Hermitian $q\times q$ matrix placed at the origin. There is no nonempty open set $U\subseteq\W_R$ on which $O$ is a flat direction. In particular no non-scalar onsite observable has a plateau.
+\end{mainthm}
+
+No gap, uniqueness or purity of ground states enters. The proof shows that a flat onsite direction forces every TI ground state over a smaller open set to be invariant under all uniform onsite unitaries and under every translation-invariant two-site evolution, and then that these invariances leave only the tracial state, which is not a ground state of a non-trivial interaction. The middle step is of independent interest (Corollary~\ref{cor:tracial}): a TI state invariant under every uniform onsite unitary and every translation-invariant two-site evolution is the tracial state.
+
+For the nearest-neighbour qubit chain we write $K=\sum_{a}\sigma^a_0\sigma^a_1$ for the Heisenberg exchange.
+\begin{mainthm}[Nearest-neighbour qubit chain]\label{thm:C}
+Let $d=1$, $q=2$. If $O\in\W_1$ is a flat direction on a nonempty open set $U\subseteq\W_1$, then $O$ is trivial. Consequently no non-trivial $O\in\W_1$ has a plateau on an open subset of $\W_1$.
+\end{mainthm}
+
+Theorem~\ref{thm:E} excludes the exchange $K$ without a gap or uniqueness assumption. Near the product ground state, larger supports and ranges can also be treated. Let $h_{\mathrm c}=|1\rangle\langle1|_0$ be the onsite table whose ground state is the product of $|0\rangle$, and let $Y_R\subseteq\W_R$ be the ball around $h_{\mathrm c}$ on which Yarotsky's convergent expansion applies (Lemma~\ref{lem:Y}).
+\begin{mainthm}[Near the product state]\label{thm:D}
+Let $d=1$, $q=2$, $R\ge1$, and let $O$ have a plateau on an open set $U\subseteq\W_R$ meeting $Y_R$. Then $O$ is trivial if (i) $O$ is supported on at most five consecutive sites, (ii) $O$ is a finite sum of one- and two-site observables at arbitrary separations, or (iii) $O$ conserves the number of down spins, its Jordan--Wigner normal-ordered expansion has at most $b$ creation operators per term, and $R\ge2\max(b+1,3)$.
+\end{mainthm}
+
+Part (i) rests on a certified computation: exact Taylor coefficients at $h_{\mathrm c}$, computed modulo large primes by two independent programs, have full rank $3\cdot4^{k-1}$ for $k\le4$ at $R=1,2$ and for $k=5$ at $R=1$ (Proposition~\ref{prop:ranks}). Parts (ii) and (iii) are proved by hand from few-particle response functions.
+
+For the exchange itself we prove more than the absence of a flat direction.
+\begin{mainthm}[No flat exchange direction]\label{thm:E}
+Let $d=1$, $q=2$ and $K=\sum_a\sigma^a_0\sigma^a_1$. The set $\mathcal S_K$ of $h\in\W_1$ having at least one TI ground state stationary under $K$ is closed and nowhere dense in $\W_1$. Consequently $K$ is a flat direction on no nonempty open subset of $\W_1$, and $K$ has no plateau on any open subset of $\W_1$.
+\end{mainthm}
+
+Table~\ref{tab:landscape} collects what is proved.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}@{}}
+\toprule
+Setting & Observables & Conclusion\\
+\midrule
+$d=1$, all $q,R$ & $O-t\ge0$ on an interval & no plateau at $t$; generic faithfulness (A)\\[.3em]
+$d=2$, all $q,R$ & $O-t\ge0$ on two parallel lines & the same (A)\\[.3em]
+$d\ge1$, all $q,R$ & onsite & no flat direction (B)\\[.3em]
+$d=1$, $q=2$, $R=1$ & nearest-neighbour & no flat direction, no plateau (C, E)\\[.3em]
+$d=1$, $q=2$, all $R$, near the product state & at most five consecutive sites; one- and two-site sums; few-body number-conserving & no plateau (D)\\[.3em]
+$d=1$, $q=2$, $R=1$ & the exchange $K$ & $\mathcal S_K$ closed and nowhere dense (E)\\
+\bottomrule
+\end{tabular}
+\caption{Plateau rigidity in the full space $\W_R$ of translation-invariant interactions of range $R$.}\label{tab:landscape}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.66cm,y=.66cm]
+\draw[rounded corners,fill=blue!10] (-.35,-.45) rectangle (4.35,.45);
+\node at (2,.95) {$F$};
+\draw[rounded corners,fill=blue!10] (11.65,-.45) rectangle (16.35,.45);
+\node at (14,.95) {$\tau(G)$};
+\foreach \i in {0,...,16} \fill (\i,0) circle (1.5pt);
+\foreach \i in {4,...,11} \draw[->,thick,red!60!black] (\i,-.55) .. controls (\i+.5,-1.15) .. (\i+1,-.55);
+\node[below] at (4,-1.2) {\small$[A_r,F]$};
+\node[below] at (8,-1.2) {\small$[A,B]\otimes\cdots\otimes[A,B]$};
+\node[below] at (12,-1.2) {\small$[B,\tau(G)]$};
+\end{tikzpicture}
+\caption{The bridge in the proof of Theorem~\ref{thm:A}. For the reference interaction $\sum_j(A_jB_{j+1}+C_j)$, the only term of the $n$-fold nested commutator of the Hamiltonian with $F$ that fails to commute with a translate of $G$ at distance $n$ uses the $n$ outward bonds in order. It factorizes into boundary commutators and $n-1$ invertible factors $[A,B]$, so a common local null vector of $F$ and $G$ forces a null vector of a boundary commutator.}\label{fig:bridge}
+\end{figure}
+
+\subsection{Relation to earlier work}
+Kraus, Wolf and Cirac \cite[Section~VI, Theorems~6 and~7]{kwc} and Marvian \cite[Section~II.1, equation~(3)]{marvian} show that translation-invariant, respectively symmetric, local Hamiltonians do not generate all translation-invariant, respectively symmetric, evolutions. Corollary~\ref{cor:tracial} concerns states rather than generated groups: invariance under every uniform onsite unitary and every translation-invariant two-site evolution already forces the tracial state. Qi and Ranard \cite[Sections~2.2--2.3]{qr} and Chertkov and Clark \cite[Section~II, equations~(1)--(2)]{cc} characterize the local Hamiltonians having a given eigenstate of a finite system through the kernel of a correlation matrix; Qi and Ranard prove generic uniqueness assuming the existence of one good Hamiltonian, which they support numerically \cite[Section~2.3]{qr}. Bairey, Arad and Lindner learn a Hamiltonian from the linear constraints $\langle i[A,H]\rangle=0$ satisfied by a stationary state \cite[equations~(2)--(8)]{bal}. The constraints produced here by a flat direction are of this stationarity type, in infinite volume and for a whole open set of interactions; by Theorem~\ref{thm:E} the interactions having a TI ground state stationary under the exchange contain no open set, while identifying the full state-dependent stationary space is a stronger question. Zauner, Draxler, Vanderstraeten, Haegeman and Verstraete describe ground states through the convex set of reduced density matrices of translation-invariant states, whose tangent planes are the energy functionals and whose ruled boundary pieces signal symmetry breaking \cite[introduction and Appendix~A]{zauner}. In that picture a flat direction is an affine piece of the support function $e$, and Theorem~\ref{thm:A} says that for generic $h$ the touching points are positive-definite density matrices. Analyticity of ground states near a non-degenerate gapped product, used in Section~\ref{sec:product}, comes from the convergent expansions of Yarotsky \cite{yar06,yar05} and of Datta, Fern\'andez, Fr\"ohlich and Rey-Bellet \cite{dffr}; quasi-adiabatic continuation \cite{bmns} gives smooth dependence in a gapped region, and smoothness alone does not let the Taylor coefficients at one point determine a plateau elsewhere. The Clifford automaton in the proof of Theorem~\ref{thm:B} is a glider in the classification of G\"utschow, Uphoff, Werner and Zimbor\'as \cite[Section~II.B, Definition~II.6 and Proposition~II.11]{guwz}, whose invariant states they study \cite[Section~III]{guwz}; adding invariance under all uniform onsite unitaries, and using these automata along every displacement, leaves only the tracial state (Section~\ref{sec:onsite}).
+
+\subsection{Reading guide}
+Section~\ref{sec:prelim} collects the variational facts used throughout: stationarity of minimizers, the passage from a plateau to a flat direction, and the onsite covariance argument. Section~\ref{sec:onsite} proves Theorem~\ref{thm:B} and Corollary~\ref{cor:tracial}; it uses Jordan--Wigner fermions, Schur--Weyl duality and Clifford automata, each in elementary form. Section~\ref{sec:faithful} proves Theorem~\ref{thm:A} and is independent of Section~\ref{sec:onsite}. Section~\ref{sec:qubit} reduces Theorem~\ref{thm:C} to the scalar exchange using Theorem~\ref{thm:B} and a four-point identity; Theorem~\ref{thm:E} completes the proof. Section~\ref{sec:product} proves Theorem~\ref{thm:D} using Yarotsky's convergent expansion near the product state. Section~\ref{sec:exchange} proves Theorem~\ref{thm:E} using differentiability of the energy, a bilocal identity and rotations at fixed symmetric exchange.

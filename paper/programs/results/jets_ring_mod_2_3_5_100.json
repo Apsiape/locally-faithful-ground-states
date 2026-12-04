@@ -1,0 +1,1 @@
+{"program": "jets_ring", "R": 2, "k": 3, "J": 5, "L": 14, "rays": 100, "p": 536870909, "seed": 106, "cumulative_rank_by_order": [8, 24, 44, 48, 48], "full_rank": 48, "consistency_violations": 0}

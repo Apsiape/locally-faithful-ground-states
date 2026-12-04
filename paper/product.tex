@@ -1,0 +1,192 @@
+\section{Near the product state}\label{sec:product}
+In this section $d=1$, $q=2$ and $R\ge1$. The basis states of a site are $|0\rangle$ (empty) and $|1\rangle$ (occupied), $n=|1\rangle\langle1|=(1-Z)/2$, and $\vac$ is the vector with every site empty. The table $h_{\mathrm c}=n_0$ has the unique, gapped ground state $\vac$.
+
+\subsection{The imported analyticity}
+We use the following consequences of Yarotsky's convergent expansion \cite{yar06}.
+\begin{enumerate}[label=(Y\arabic*)]
+\item There is an open ball $Y_R\subseteq\W_R$ centred at $h_{\mathrm c}$ such that for every $h\in Y_R$ and all large $L$ the periodic Hamiltonian $\sum_{x\in\Z/L\Z}\tau_x(h)$ has a non-degenerate ground state, and these ground states converge weak$^*$, as $L\to\infty$, to a TI state $\omega^{\mathrm Y}_h$.
+\item For every local $A$ the function $h\mapsto\omega^{\mathrm Y}_h(A)$ is real-analytic on $Y_R$.
+\item For every local $A$ the Taylor coefficients of $h\mapsto\omega^{\mathrm Y}_h(A)$ at $h_{\mathrm c}$ are the limits, as $L\to\infty$, of the Taylor coefficients at $h_{\mathrm c}$ of the ground-state expectation of $A$ on the ring of length $L$.
+\end{enumerate}
+\begin{lemma}\label{lem:Y}There is an open ball $Y_R\subseteq\W_R$ centred at $h_{\mathrm c}$ on which (Y1)--(Y3) hold.\end{lemma}
+\begin{proof}Put $h_x=\sum_{j=x}^{x+R}n_j$ and $\phi_x=(R+1)\tau_x(h-h_{\mathrm c})$, so that $(R+1)\sum_x\tau_x(h)=\sum_x(h_x+\phi_x)$; $h_x$ is diagonal in the product basis, annihilates $\vac$ and is at least $1$ on its complement in $\{x,\dots,x+R\}$, as \cite{yar06} requires with $\Lambda_0=\{0,\dots,R\}$. For $\|\phi_x\|$ small, parts~1, 2 and~4 of \cite[Theorem~1]{yar06} give (Y1) and (Y2). In the proof of part~2 \cite[Section~2]{yar06}, the ring expectation $\langle\Omega_L,A\Omega_L\rangle$ and $\omega^{\mathrm Y}_h(A)$ are absolutely convergent sums of the same cluster weights over clusters in $\Z\times(\Z/L\Z)$ and in $\Z\times\Z$, with polymer bounds uniform in $L$. Each weight is a matrix element between $\vac$ and a vector obtained from it by exponentials of finite-volume Hamiltonians and projections, hence an entire function of $v=h-h_{\mathrm c}\in\W_R\otimes\C$; and the polymer bounds hold verbatim for non-Hermitian $\phi_x$ with $\|\phi_x\|\le\beta$, since their proof rests on the numerical range of $\sum_xh_x+\sum_{x\in J}z_x\phi_x$, which then lies in $\{\operatorname{Re}\zeta\ge-|J|\beta\max_x|z_x|\}$. So on a complex ball $\|v\|<\beta'$ the two cluster sums define holomorphic functions, bounded uniformly in $L$, equal to the ring and infinite-volume expectations at Hermitian $v$, where the first converge to the second. As the real ball is a set of uniqueness, Vitali's theorem gives uniform convergence on compact subsets of the complex ball, and Cauchy's estimates give the convergence of every Taylor coefficient at $v=0$, which is (Y3).\end{proof}
+Convergent expansions of this kind are also developed by Datta, Fern\'andez, Fr\"ohlich and Rey-Bellet \cite{dffr}; uniqueness of the ground state in this regime is proved in \cite{yar05}.
+
+For complex $v$ near $0$ in $\W_R\otimes\C$ and a ring of length $L$, let $P_L$ be the Riesz projection of $\sum_x\tau_x(h_{\mathrm c}+v)$ for its eigenvalue near $0$; it has rank one and depends analytically on $v$, and for Hermitian $v$ it is the ground-state projection. We call $\tr(P_LA)$ the \emph{ring reading} of $A$.
+
+\begin{lemma}[Connected clusters]\label{lem:cluster}
+Let $A$ be supported on $k$ consecutive sites, let $v_1,\dots,v_m\in\W_R\otimes\C$, and consider the ring reading of $A$ at $h_{\mathrm c}+\sum_i\theta_iv_i$. For a multi-index $\alpha$, its Taylor coefficient at $\theta=0$ is the same for all $L>k+|\alpha|R$. The same number is obtained on open chains: the coefficient of the sum of the readings of all translates of $A$ on a chain of $N$ sites, minus the same sum on $N-1$ sites, for $N\ge k+|\alpha|R$.
+\end{lemma}
+\begin{proof}
+Give every translate $\tau_x(v_i)$ its own coupling $\theta_{i,x}$; the coefficient of $\theta^\alpha$ is a sum of coefficients of monomials in the $\theta_{i,x}$. Suppose the boxes of the variables in such a monomial, together with the support of $A$, fall into two groups with disjoint unions, the second group not meeting $A$. Setting the other variables to zero, the Hamiltonian is a sum $H_1\otimes1+1\otimes H_2$ of commuting parts on disjoint regions, each a small perturbation of $\sum n_j$ with non-degenerate eigenvalue near $0$; so $P_L=P_1\otimes P_2$ and $\tr(P_LA)=\tr(P_1A)\tr(P_2)=\tr(P_1A)$ does not depend on the second group, and the coefficient vanishes. The surviving monomials have a connected union of at most $k+|\alpha|R$ sites containing the support of $A$; for larger $L$ this union is a proper arc, the same factorization shows that its coefficient equals that of the same cluster on $\Z$, and the clusters on the ring rooted at $A$ correspond to those on $\Z$. On an open chain of $N$ sites a cluster of length $\ell\le N$ fits in $N-\ell+1$ positions, so the difference of the two window sums counts each cluster once.
+\end{proof}
+
+\begin{lemma}[Plateaus near the product state]\label{lem:Yplateau}
+Let a local $O$ have a plateau with value $t_*$ on an open set $U$ meeting $Y_R$. Then $\omega^{\mathrm Y}_h(\Gamma_u(O))=t_*$ for all $h\in Y_R$ and $u\in U(2)$. Consequently every Taylor coefficient of positive order at $h_{\mathrm c}$ of $h\mapsto\omega^{\mathrm Y}_h(\Gamma_u(O))$ vanishes, and so does the corresponding ring coefficient of Lemma~\ref{lem:cluster}, for every complex direction.
+\end{lemma}
+\begin{proof}
+For $h\in Y_R$ let $E_L$ be the ground energy of the ring; by translation invariance of the non-degenerate ground state, $\omega^{\mathrm Y}_h(h)=\lim E_L/L$. Any TI state $\rho$ satisfies $(L-R)\rho(h)\ge E_L-R\|h\|$, by restricting $\rho$ to $L$ consecutive sites and comparing open and periodic chains. So $\omega^{\mathrm Y}_h$ is a TI ground state, and it is $\omega_h$ when $h$ is gapped-unique. Thus $\omega^{\mathrm Y}_h(O)=t_*$ on a dense subset of $U\cap Y_R$, hence on $U\cap Y_R$ by continuity and on the ball $Y_R$ by (Y2). For $h\in Y_R$ and $u$ near $1$, $\Gamma_u(h)\in Y_R$ and $\omega^{\mathrm Y}_{\Gamma_u(h)}=\omega^{\mathrm Y}_h\circ\Gamma_u^{-1}$, so $u\mapsto\omega^{\mathrm Y}_h(\Gamma_u^{-1}(O))$ equals $t_*$ near $1$ and, being real-analytic, on $U(2)$. The Taylor coefficients then vanish; by (Y3) and Lemma~\ref{lem:cluster} the stabilized ring coefficients vanish along every real direction. Being polynomials in the direction, they vanish along complex ones too.
+\end{proof}
+
+\subsection{Observables on five sites}
+For $k\ge1$ the anchored Pauli words on $\{0,\dots,k-1\}$ number $3\cdot4^{k-1}$ (Lemma~\ref{lem:anchored}). Let $T_j(A;v)$ be the stabilized coefficient of $s^j$ in the ring reading of $A$ at $h_{\mathrm c}+sv$, for a complex matrix $v$ on $R+1$ sites.
+
+\begin{proposition}[Certified computation]\label{prop:ranks}
+For $R\in\{1,2\}$ and $k\le4$, and for $R=1$ and $k=5$, there are integer matrices $v_1,\dots,v_M$ and an order $J$ such that the $MJ\times3\cdot4^{k-1}$ matrix $\bigl(T_j(E_w;v_i)\bigr)$, $w$ anchored, has rank $3\cdot4^{k-1}$.
+\end{proposition}
+The entries are rational numbers whose denominators are products of occupation numbers at most $L$. Two independent programs, described in Section~\ref{sec:computations}, compute them modulo two different primes larger than $2^{27}$, through Rayleigh--Schr\"odinger perturbation theory on a ring and through Kato's expansion of the Riesz projection on open chains, and both find a non-zero maximal minor; a non-zero minor modulo $p$ is a non-zero rational minor. Table~\ref{tab:ranks} records the ranks.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(i)]
+Let $O$ be supported on five consecutive sites, which covers fewer sites, and have a plateau with value $t_*$ on $U$. By Lemma~\ref{lem:anchored}, $O-t_*$ equals $c+\sum_wc_wE_w$ modulo translation differences. The plateau extends to $Y_R$ (Lemma~\ref{lem:Yplateau}); restricting to directions in $\W_1\otimes\C\subseteq\W_R\otimes\C$ gives $T_j(O-t_*;v)=0$ for all $j\ge1$ and $v$. Translation differences and constants have $T_j=0$, so $\sum_wc_wT_j(E_w;v)=0$, and Proposition~\ref{prop:ranks} with $R=1$, $k=5$ gives $c_w=0$. The order-zero term, the vacuum reading, then gives $c=0$, so $O$ is trivial.
+\end{proof}
+
+\subsection{Few-particle fibres}
+The next two proofs compute Taylor coefficients through few-particle problems. Let $\cC_r$ be the set of $r$-point subsets of $\Z$ modulo translation, and $\ell^2(\cC_r)$ the \emph{$r$-particle fibre}; $\cC_0$ is one point, the vacuum. A function $f$ on $\cC_r$ stands for the translation-invariant vector $\sum_cf([c])\,|c\rangle$, where $|c\rangle$ has the sites of $c$ occupied. For a translation-invariant sum $X=\sum_a\tau_a(x)$ of a local operator $x$, the \emph{fibre matrix} is $\hat X_{[c'],[c]}=\sum_{a\in\Z}\langle c'|X|c+a\rangle$, for fixed representatives; on translation-invariant vectors, $X$ acts by $\hat X$, and the pairing of a local operator $o$ between translation-invariant vectors is
+\begin{equation}\label{eq:fibrepair}
+\sum_{c,c'}\overline{f([c])}\,\langle c|o|c'\rangle\,g([c'])=\langle f,\hat Og\rangle,\qquad O=\sum_a\tau_a(o).
+\end{equation}
+Fibre matrices of Hermitian sums are Hermitian. Let $u_1,\dots,u_m\in\W_R$ conserve the particle number and annihilate $\vac$, put $H(\theta)=\sum_x\tau_x(h_{\mathrm c}+\sum_i\theta_iu_i)$, and let $\hat R(\theta)$ be the inverse of its fibre matrix on $\bigoplus_{r\ge1}\ell^2(\cC_r)$; on $\ell^2(\cC_r)$ the fibre matrix is $r$ plus an operator of norm $O(r|\theta|)$.
+
+\begin{lemma}[Fibre formulas]\label{lem:fibre}
+Let $w_1,w_2\in\W_R$ be Hermitian with $w_i=s_i+s_i^*$, where $s_i$ creates particles from $\vac$ and $s_i^*\vac=0$, and let $\hat s_i$ be the fibre function of $\sum_a\tau_a(s_i)\vac$. Let $o$ be local and Hermitian. Write $\partial_i$ for the derivative in the coefficient $\lambda_i$ of $w_i$ at $\lambda=0$, and $\omega^{\mathrm Y}$ for $\omega^{\mathrm Y}_{h(\theta,\lambda)}$ with $h(\theta,\lambda)=h_{\mathrm c}+\sum\theta_iu_i+\sum\lambda_iw_i$.
+\begin{enumerate}[label=(\alph*)]
+\item $\partial_1\omega^{\mathrm Y}(o)=-2\operatorname{Re}\langle\hat o^\dagger,\hat R(\theta)\hat s_1\rangle$, where $\hat o^\dagger([c])=\overline{\langle\vac|o|c\rangle}$ summed over the representatives $c$ of $[c]$ contained in the support of $o$.
+\item If $o\vac=o^*\vac=0$, then $\partial_1\partial_2\omega^{\mathrm Y}(o)=2\operatorname{Re}\langle\hat R(\theta)\hat s_1,\hat O\hat R(\theta)\hat s_2\rangle$.
+\item If $o\vac=o^*\vac=0$ and $w_3\in\W_R$ is Hermitian with $w_3\vac=0$, then $\partial_\eta\partial_1^2\omega^{\mathrm Y}_{h(\theta,\lambda)+\eta w_3}(o)=-4\operatorname{Re}\langle\hat W_3 f,\hat R(\theta)\hat O f\rangle$ with $f=\hat R(\theta)\hat s_1$ and $W_3=\sum_x\tau_x(w_3)$.
+\end{enumerate}
+Each identity holds in the sense that the right side is real-analytic in $\theta$ near $0$ and its Taylor coefficients equal those of the left side at $\theta=0$.
+\end{lemma}
+\begin{proof}
+By (Y3) and Lemma~\ref{lem:cluster}, each Taylor coefficient of the left side equals the corresponding coefficient on a long ring. There the ground state is the vacuum at $\lambda=0$, $\eta=0$, an isolated eigenvalue, and Rayleigh--Schr\"odinger perturbation theory with intermediate normalization gives the vector $\psi=\vac-\lambda_1R_LS_1\vac-\lambda_2R_LS_2\vac+O(\lambda^2)$, with $R_L$ the inverse of $H(\theta)$ on the vacuum complement and $S_i=\sum_a\tau_a(s_i)$. The reading is $\langle\psi,o\psi\rangle/\langle\psi,\psi\rangle$, and translation invariance of the ring ground state makes it equal to the reading of $o$ at any site. (a) is the first-order term $2\operatorname{Re}\langle\vac,o\psi_1\rangle$. In (b) the terms involving $\vac$ vanish and the normalization enters only at fourth order, leaving $2\operatorname{Re}\langle R_LS_1\vac,oR_LS_2\vac\rangle$. In (c), for fixed $\eta$ the vacuum is still an exact eigenvector, $W_3$ maps the vacuum complement into itself, the $\lambda_1^2$ coefficient is $\langle R_L(\eta)S_1\vac,oR_L(\eta)S_1\vac\rangle$, and $\partial_\eta R_L(\eta)=-R_LW_3R_L$. By \eqref{eq:fibrepair} these ring expressions are the fibre expressions with fibre matrices of the ring. On $r$ particles the fibre matrix of $H(\theta)$ is $r$ plus a perturbation of norm $O(r|\theta|)$ uniformly in $L$, so $\hat R(\theta)$ is a norm-convergent Neumann series; its coefficient of order $n$ involves only configurations within distance $O(n)$ of the sources and of $o$, where the ring and line fibre matrices agree once $L$ is large.
+\end{proof}
+
+We use the hard-core hopping $u_{\mathrm h}=-(|01\rangle\langle10|+|10\rangle\langle01|)$ with coefficient $t$, the contact energy $u_{\mathrm V}=n_0n_1$ with coefficient $V$, and the adjacent pair source $s_{\mathrm p}=|11\rangle\langle00|$ together with $is_{\mathrm p}$; all lie in $\W_1$. A two-particle class $[\{0,l\}]$ is labelled by $l\ge1$ and a three-particle class $[\{0,a,a+b\}]$ by $(a,b)$ with $a,b\ge1$. The fibre matrices are
+\[
+(\hat H_2f)(l)=(2+V\mathbf 1_{l=1})f(l)-2t\bigl(f(l+1)+\mathbf 1_{l\ge2}f(l-1)\bigr),
+\]
+and $\hat H_3=3+V(\mathbf 1_{a=1}+\mathbf 1_{b=1})-tT_3$, where $T_3$ moves one particle by one site, which changes $(a,b)$ by one of $(\pm1,0)$, $(0,\pm1)$, $\pm(1,-1)$ whenever no gap becomes zero. The pair source has $\hat s_{\mathrm p}=\delta_{l=1}$, and $f=\hat H_2^{-1}\delta_1$ is
+\begin{equation}\label{eq:pairvector}
+f(l)=c_{\mathrm p}\,u^{l-1},\qquad u=\frac{1-\sqrt{1-4t^2}}{2t}=t+O(t^3),\qquad c_{\mathrm p}=\frac1{2+V-2tu},
+\end{equation}
+since for $l\ge2$ the equation is $2f(l)=2t(f(l+1)+f(l-1))$, whose decaying root is $u$, and the equation at $l=1$ fixes $c_{\mathrm p}$. Note that $u$ does not depend on $V$.
+
+\subsection{Sums of one- and two-site observables}
+\begin{proof}[Proof of Theorem~\ref{thm:D}(ii)]
+Modulo constants and translation differences,
+\[
+O\equiv v\cdot\sigma_0+\sum_{s=1}^{s_{\max}}\Bigl(\kappa_sK_s+d_s\cdot(\sigma_0\times\sigma_s)+\sum_{ab}(Q_s)_{ab}\sigma^a_0\sigma^b_s\Bigr),\qquad K_s=\sum_a\sigma^a_0\sigma^a_s,
+\]
+for some $s_{\max}$, vectors $v,d_s$ and symmetric traceless $Q_s$. Let $\cF_{\mathrm Y}$ be the space of local $O'$ for which some $t'$ satisfies $\omega^{\mathrm Y}_h(\Gamma_u(O'))=t'$ for all $h\in Y_R$ and $u\in U(2)$. It is linear, rotation invariant and contains $O$ by Lemma~\ref{lem:Yplateau}, so it contains the isotypic components of $O$ and the images $\sum c_i\Gamma_{u_i}$ of its spin-one component.
+
+\emph{Product readings.} At $h_{\mathrm c}$ the state is the product of $|0\rangle$, so $\omega^{\mathrm Y}_{h_{\mathrm c}}(\Gamma_u(O))$ is the reading of $O$ in the product of $u^*|0\rangle$, an arbitrary pure state with Bloch vector $\mathsf n$. This reading is $\mathrm{const}+v\cdot\mathsf n+\sum_s\mathsf n^{\mathsf T}(\kappa_s+Q_s)\mathsf n$, constant on the sphere, so $v=0$.
+
+\emph{Spin two.} The component $O_2=\sum_s\sum_{ab}(Q_s)_{ab}\sigma^a_0\sigma^b_s$ lies in $\cF_{\mathrm Y}$ with value $0$. Apply Lemma~\ref{lem:fibre}(a) with the hopping $t$ and the source $s_{\mathrm p}$: since $\langle\vac|\sigma^a_0\sigma^b_s|\{0,s\}\rangle=\mathbf l_a\mathbf l_b$ with $\mathbf l=(1,-i,0)$, the first-order coefficient is $-2\operatorname{Re}\bigl(c_{\mathrm p}\sum_su^{s-1}\,\mathbf l^{\mathsf T}Q_s\mathbf l\bigr)$, and the source $is_{\mathrm p}$ gives the imaginary part. Both vanish identically in $t$ near $0$, so $\sum_su^{s-1}\mathbf l^{\mathsf T}Q_s\mathbf l=0$ for $u$ in an interval and $\mathbf l^{\mathsf T}Q_s\mathbf l=(Q_s)_{11}-(Q_s)_{22}-2i(Q_s)_{12}=0$ for each $s$. Rotations give this in every orthonormal frame, so each $Q_s$ is diagonal in every basis, hence scalar, hence zero.
+
+\emph{Scalar exchange.} The component $O_0=\mathrm{const}+\sum_s\kappa_sK_s$ has value $t_0=\mathrm{const}+\sum_s\kappa_s$ at $\vac$, and $O_0-t_0=\sum_s\kappa_s(K_s-1)$ with $K_s-1=-2(1-\swap_{0,s})$ annihilates $\vac$ from both sides. By Lemma~\ref{lem:fibre}(b) with $s_1=s_2=s_{\mathrm p}$ and $V=0$, the second derivative in the coefficient of the pair source is $2\langle f,\hat O_0f\rangle=-4c_{\mathrm p}^2\sum_s\kappa_s\mathcal D_s(u)$, where $c_{\mathrm p}^2\mathcal D_s(u)=\langle f,\hat\Delta_sf\rangle$ and $\Delta_s=\sum_x\tau_x(1-\swap_{0,s})$. The swap moves one particle between $i$ and $i+s$ relative to the other, fixed at $0$, unless one endpoint is occupied by it; by \eqref{eq:fibrepair} the quadratic form is a sum of squared differences:
+\[
+\mathcal D_s(u)=\sum_{i\in\Z\setminus\{0,-s\}}\bigl(u^{|i|-1}-u^{|i+s|-1}\bigr)^2 .
+\]
+Summing the tails $i>0$ and $i<-s$ and the middle range,
+\[
+(1-u^2)\mathcal D_s(u)=2(1-u^s)^2+2(1-u^{2s-2})-2(s-1)u^{s-2}(1-u^2),
+\]
+a polynomial of degree $2s$ with leading coefficient $2$ (for $s=1$ it is $2(1-u)^2$). These polynomials are linearly independent, and $\sum_s\kappa_s\mathcal D_s(u)=0$ on an interval, so all $\kappa_s=0$.
+
+\emph{Vector chirality.} With the matrix $e_2e^{\mathsf T}$ for a unit vector $e$, the space $\cF_{\mathrm Y}$ contains $\sum_s\beta_s(Z_0X_s-X_0Z_s)$, $\beta_s=e\cdot d_s$. Since $Z=1-2n$, modulo translation differences this is $-2\sum_s\beta_s\chi_s$ with $\chi_s=n_0X_s-X_0n_s$, which annihilates $\vac$ from both sides; it suffices to show $\beta_s=0$ for all $s$. Apply Lemma~\ref{lem:fibre}(c) with $o=\sum_s\beta_s\chi_s$, $w_3=\chi_1$, $s_1=s_{\mathrm p}$, and parameters $(t,V)$. The vector $f$ of \eqref{eq:pairvector} lies in the two-particle fibre, and the fibre matrix $\hat\chi_s$ of $\sum_x\tau_x(\chi_s)$ maps it to the one- and three-particle fibres. The reflection $x\mapsto-x$ changes the sign of $\hat\chi_s$ and fixes every one- and two-particle class, so the one-particle part of $\hat\chi_sf$ vanishes. In the three-particle fibre, adding a particle at distance $s$ to the right of an occupied site with sign $+$, or to the left with sign $-$, and evaluating $f$ on the other two,
+\[
+g_s(a,b)=\mathbf 1_{a=s}\bigl(f(a+b)-f(b)\bigr)+\mathbf 1_{b=s}\bigl(f(a)-f(a+b)\bigr)+\mathbf 1_{a+b=s}\bigl(f(a)-f(b)\bigr).
+\]
+So the identity of Lemma~\ref{lem:fibre}(c) reads $\sum_s\beta_s\langle g_1,\hat H_3^{-1}g_s\rangle=0$ for $(t,V)$ near $0$. Divide by $c_{\mathrm p}^2$ and write $\tilde g_s$ for $g_s$ computed with $\tilde f(l)=u^{l-1}$, which does not depend on $V$:
+\begin{equation}\label{eq:chiralid}
+I(t,V)=\sum_s\beta_s\langle\tilde g_1,\hat H_3(t,V)^{-1}\tilde g_s\rangle=0 .
+\end{equation}
+The operator $\hat H_3$ commutes with the reflection $(a,b)\mapsto(b,a)$, and every $\tilde g_s$ is odd, so we work with odd functions on the chamber $1\le a<b$, where they vanish on $a=b$. There $\hat H_3$ becomes $H^{\mathrm o}=3+V\mathbf 1_{\mathsf B}-tT^{\mathrm o}$, with $\mathsf B=\{(1,b):b\ge2\}$ the sites with an adjacent pair, and $\|T^{\mathrm o}\|\le6$; the hop of the middle particle from $(1,2)$ to $(2,1)$ returns, by oddness, as $-1$ times the value at $(1,2)$.
+
+Fix $t>0$ small. For $V>-3+6t$ the operator $H^{\mathrm o}$ is at least $\min(3,3+V)-6t>0$, so $I(t,\cdot)$ is real-analytic there; it vanishes near $V=0$, hence on the whole interval. Take $V=-3+\mathsf vt$ with a fixed $\mathsf v>8$. On $\mathsf B$ the diagonal is $\mathsf vt$, on the interior $\mathsf J=\{2\le a<b\}$ it is $3$, and the couplings are $O(t)$. The Schur complement on $\mathsf B$ is $t(L_{\mathsf v}+O(t))$ with
+\[
+L_{\mathsf v}=\mathsf v-T_{\mathsf B}+P_2,
+\]
+where $T_{\mathsf B}$ is the adjacency of the half-line $b\ge2$ and $P_2$ the projection on $b=2$, which accounts for the reflected middle hop; $L_{\mathsf v}\ge\mathsf v-2$. Now $\tilde g_1$ is supported on $\mathsf B$ with $\tilde g_1(1,b)=u^b-u^{b-1}$, so $\tilde g_1/t\to-e_{(1,2)}$ in $\ell^2$, and therefore $(H^{\mathrm o})^{-1}\tilde g_1\to-L_{\mathsf v}^{-1}e_{(1,2)}$, the interior part being $O(t)$. For $s\ge2$, $\tilde g_s\to e_{(1,s)}+\mathbf 1_{s\ge3}e_{(1,s-1)}$, from $\tilde f(1)=1$ and $\tilde f(l)\to0$ for $l\ge2$; and $\tilde g_1\to0$. The solution of $L_{\mathsf v}\varphi=e_{(1,2)}$ is $\varphi(1,b)=Az^{b-2}$ with $z+z^{-1}=\mathsf v$, $0<z<1$, and $A=(\mathsf v+1-z)^{-1}\ne0$. Letting $t\to0$ in \eqref{eq:chiralid},
+\[
+\sum_{s\ge2}\beta_s\bigl(z^{s-2}+\mathbf 1_{s\ge3}z^{s-3}\bigr)=0
+\]
+for all $z$ in an interval, as $\mathsf v$ varies. The highest power present comes from the largest $s$ alone, so all $\beta_s$ with $s\ge2$ vanish. Then \eqref{eq:chiralid} at $V=0$ reads $\beta_1\langle\tilde g_1,(H^{\mathrm o})^{-1}\tilde g_1\rangle=0$ with $H^{\mathrm o}$ positive definite and $\tilde g_1\ne0$, so $\beta_1=0$.
+
+Hence $O$ is trivial.
+\end{proof}
+
+\subsection{Few-body particle-conserving observables}
+Let $O$ conserve the particle number. By the Jordan--Wigner map it is an even polynomial in fermion operators $c_j=(a_j+ib_j)/2$ on its interval, $c_j^*c_j=n_j$, and after subtracting its vacuum reading,
+\[
+O-\langle\vac,O\vac\rangle=\sum_{p=1}^bO^{(p)},\qquad O^{(p)}=\sum_{\mathbf x,\mathbf y}o_p(\mathbf x;\mathbf y)\,c^*_{\mathbf x_1}\cdots c^*_{\mathbf x_p}c_{\mathbf y_p}\cdots c_{\mathbf y_1},
+\]
+with increasing $p$-tuples $\mathbf x,\mathbf y$ of sites. On the $r$-particle fibre we use momenta: $\ell^2(\cC_r)$ is unitarily equivalent to the antisymmetric functions in $L^2(\T^r_0)$, with $\T^r_0=\{k\in\T^r:\sum_ik_i=0\}$ and its Haar measure, by $\phi\mapsto(r!)^{-1/2}\sum_{[c]}\phi([c])\det(e^{-ik_i\mathsf x_j})$, $c=\{\mathsf x_1<\dots<\mathsf x_r\}$. By standard second quantization, for antisymmetric $\phi,\psi$,
+\begin{equation}\label{eq:pbody}
+\langle\phi,\hat O^{(p)}\psi\rangle=c_{r,p}\int_{\mathcal M_p}\overline{\phi(k,\zeta)}\,\mathsf a_p(k;k')\,\psi(k',\zeta)\,d\lambda_p ,
+\end{equation}
+where $\mathcal M_p=\{(\zeta,k,k')\in\T^{r-p}\times\T^p\times\T^p:\sum\zeta+\sum k=\sum\zeta+\sum k'=0\}$ with its Haar measure $\lambda_p$, $(k,\zeta)$ is the concatenated $r$-tuple, $c_{r,p}\ne0$, and $\mathsf a_p(k;k')=\sum_{\mathbf x,\mathbf y}o_p(\mathbf x;\mathbf y)e^{i(k\cdot\mathbf x-k'\cdot\mathbf y)}$ antisymmetrized in $k$ and in $k'$. The restriction of $\mathsf a_p$ to the torus $\{\sum k=\sum k'\}$ depends only on the sums of $o_p$ over the diagonal translates $(\mathbf x+a,\mathbf y+a)$; it vanishes identically exactly when all these orbit sums vanish, that is, when $O^{(p)}$ is a sum of translation differences. For $p=1$, $\hat O^{(1)}$ is multiplication by $\sum_i\varepsilon(k_i)$ with $\varepsilon(k)=\mathsf a_1(k;k)$.
+
+The free-fermion hoppings $\sum_j(\mathsf t_dc_j^*c_{j+d}+\bar{\mathsf t}_dc_{j+d}^*c_j)$, $1\le d\le R$, are elements of $\W_R$ that conserve the particle number and annihilate $\vac$. With them, the fibre matrix of $H$ on $r$ particles is multiplication by $r(1+\mathsf t\cdot\hat\mu_k)$, where $\hat\mu_k\in\C^R$ has components $\hat\mu_k(d)=r^{-1}\sum_ie^{idk_i}$, the Fourier moments of the empirical measure $\mu_k=r^{-1}\sum_i\delta_{k_i}$, and $\mathsf t\cdot\hat\mu=2\operatorname{Re}\sum_d\mathsf t_d\hat\mu(d)$. For $r\le R$ and $0\le j\le r-1$ the source $\sum_ac^*_{a+g_1}\cdots c^*_{a+g_r}$ with exponents $\{g_1,\dots,g_r\}=\{0,\dots,r\}\setminus\{r-j\}$ lies in $\W_R$, and its fibre function is, up to a constant and with $z_i=e^{-ik_i}$, the alternant $\det(z_i^{g_l})=e_j(z)\mathcal V(z)$, where $\mathcal V$ is the Vandermonde determinant and $e_j$ the $j$-th elementary symmetric function; $\mathcal V\ne0$ for distinct momenta.
+
+Let $\cX_r$ be the set of unordered $r$-tuples of distinct points of $\T$ with sum zero, $\mathrm{sym}$ the map from $\cX_r\times\cX_r$ to unordered pairs $\{x,y\}$, and $\mathrm{rev}(x,y)=(y,x)$; for $x\in\cX_r$, $e_j(x)$ and $\hat\mu_x$ are computed from the points of $x$.
+
+\begin{lemma}[Measure lemma]\label{lem:measure}
+Let $r\ge2$, $R\ge2r$, and let $\nu$ be a finite complex Borel measure on $\cX_r\times\cX_r$ such that for $0\le j\le r-1$ and all $\mathsf t$ in a neighbourhood of $0$ in $\C^R$
+\[
+\int\frac{\overline{e_j(x)}}{(1+\mathsf t\cdot\hat\mu_x)(1+\mathsf t\cdot\hat\mu_y)}\,d\nu(x,y)=0 .
+\]
+Then $\nu=0$.
+\end{lemma}
+\begin{proof}
+\emph{Zero pushforward on moment space.} For $\alpha,\alpha'>0$, $1/(\alpha\alpha')=\int_0^1(\mathsf s\alpha+(1-\mathsf s)\alpha')^{-2}d\mathsf s$. Hence the pushforward $\rho_j$ of $\overline{e_j(x)}\,d\nu\,d\mathsf s$ under $\Phi(x,y,\mathsf s)=\mathsf s\hat\mu_x+(1-\mathsf s)\hat\mu_y$, a measure on a compact subset $K$ of $\C^R=\R^{2R}$, satisfies $\int(1+\mathsf t\cdot\mathsf y)^{-2}d\rho_j(\mathsf y)=0$ for small $\mathsf t$. Expanding in $\mathsf t$, every homogeneous part vanishes: $\int(\mathsf t\cdot\mathsf y)^n\,d\rho_j=0$ for all $n$ and $\mathsf t$. By polarization all moments of $\rho_j$ vanish, and since polynomials are dense in $C(K)$, $\rho_j=0$.
+
+\emph{Moments determine the measure.} $\Phi(x,y,\mathsf s)$ is the vector of Fourier moments of orders $1,\dots,R$ of the probability measure $\pi=\mathsf s\mu_x+(1-\mathsf s)\mu_y$, which has at most $2r$ atoms. Two probability measures with at most $2r$ atoms each and the same moments of orders $-R,\dots,R$ coincide: their difference is supported on at most $4r$ points $\xi_l$, and the vectors $(\xi_l^n)_{|n|\le R}$, $2R+1\ge4r+1$ consecutive powers of distinct points of the circle, are linearly independent. The probability measures on $\T$ with at most $2r$ atoms form a weak$^*$-compact set $\cP$, the moment map is continuous and injective on it, and so its inverse is continuous on the compact image.
+
+\emph{The measure determines the pair.} The atoms of $\pi$ have mass $1/r$ at the common points of $x$ and $y$, $\mathsf s/r$ at the other points of $x$ and $(1-\mathsf s)/r$ at the other points of $y$. For $\mathsf s\notin\{0,\frac12,1\}$ these masses are distinct, so the unordered pair $\{x,y\}$ is the pair of sets formed by the atoms of mass $1/r$ together with those of either remaining mass, or $x=y$ if all masses are $1/r$. This defines a Borel map $\Psi$ on $\cP$, obtained by sorting finitely many atoms and masses, with $\Psi(\pi)=\mathrm{sym}(x,y)$ for $\mathsf s\notin\{0,\frac12,1\}$, a set of full $d\mathsf s$-measure. Therefore $\mathrm{sym}_*(\overline{e_j(x)}\nu)=(\Psi\circ\mathrm{mom}^{-1})_*\rho_j=0$, where $\mathrm{mom}$ is the moment map on $\cP$.
+
+\emph{Conclusion.} If a measure $\varrho$ on $\cX_r\times\cX_r$ has $\mathrm{sym}_*\varrho=0$, then $\varrho(E')=0$ for every $\mathrm{rev}$-invariant Borel set $E'$, and for any Borel $E$, $\varrho(E)+\varrho(\mathrm{rev}E)=\varrho(E\cup\mathrm{rev}E)+\varrho(E\cap\mathrm{rev}E)=0$; so $\varrho+\mathrm{rev}_*\varrho=0$. For $j=0$ this gives $\mathrm{rev}_*\nu=-\nu$, and then for $j\ge1$, $0=\overline{e_j(x)}\nu+\overline{e_j(y)}\,\mathrm{rev}_*\nu=(\overline{e_j(x)}-\overline{e_j(y)})\nu$. So $\nu$ is concentrated where $e_j(x)=e_j(y)$ for $1\le j\le r-1$; together with $e_r=\prod z_i=1$ these determine the polynomial $\prod(\zeta-z_i)$ and hence the tuple, so $\nu$ is concentrated on the diagonal $x=y$. There $\mathrm{rev}$ is the identity, so $\nu=\mathrm{rev}_*\nu=-\nu$ and $\nu=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(iii)]
+Let $r_{\max}=\max(b+1,3)$, so $R\ge2r_{\max}$, and let $2\le r\le r_{\max}$. Apply Lemma~\ref{lem:fibre}(b) with the hoppings as the $u_i$, the source with $j=0$ as $s_2$ (and its multiple by $i$), and the source with exponent set omitting $r-j$ as $s_1$. On $r$ particles $\hat R$ is multiplication by $1/(r(1+\mathsf t\cdot\hat\mu_k))$, so
+\[
+\int\frac{\overline{e_j(x)\mathcal V(x)}\,\mathcal V(y)}{(1+\mathsf t\cdot\hat\mu_x)(1+\mathsf t\cdot\hat\mu_y)}\,d\kappa_r(x,y)=0,
+\]
+where $\kappa_r=\sum_{p\le\min(b,r)}c_{r,p}\kappa_{r,p}$ and $\kappa_{r,p}$ is the image of $\mathsf a_p\,d\lambda_p$ under $(\zeta,k,k')\mapsto((k,\zeta),(k',\zeta))$, antisymmetrized in each argument. The products $\overline{\mathcal V(x)}\mathcal V(y)\kappa_{r,p}$ are symmetric in each argument and push forward to measures $\nu_{r,p}$ on $\cX_r\times\cX_r$; Lemma~\ref{lem:measure} gives $\nu_r=\sum_pc_{r,p}\nu_{r,p}=0$.
+
+The pieces live on different strata. The measure $\nu_{r,r}$ has no spectators and is absolutely continuous with respect to the Haar measure of $\cX_r\times\cX_r$, of dimension $2r-2$, so it gives zero mass to pairs sharing a point. The measure $\nu_{r,1}$ is concentrated on the diagonal $x=y$, since one active momentum is fixed by the $r-1$ spectators. For $2\le p<r$, $\nu_{r,p}$ is concentrated on pairs sharing at least $r-p$ points, and gives zero mass to pairs sharing more than $r-p$ points: their preimage in $\mathcal M_p$ is contained in finitely many proper subtori, where some active momentum equals a spectator or an active momentum of the other tuple. In particular only $\nu_{r,1}$ charges the diagonal, and for $r\ge3$ only $\nu_{r,r-1}$ charges the set $\cY_1$ of pairs sharing exactly one point.
+
+\emph{One-body part.} On the diagonal, $\nu_{r,1}$ has density $|\mathcal V|^2\sum_i\varepsilon(k_i)$, so $\sum_i\varepsilon(k_i)=0$ on $\T^r_0$ for $r=2,3$. Thus $\varepsilon(k)=-\varepsilon(-k)$ and $\varepsilon(k)+\varepsilon(l)=-\varepsilon(-k-l)=\varepsilon(k+l)$: $\varepsilon$ is a continuous homomorphism from $\T$ to $(\C,+)$, hence zero, and $O^{(1)}$ is a sum of translation differences.
+
+\emph{$p$-body part, $2\le p\le b$.} Take $r=p+1\le r_{\max}$. On $\cY_1$ the common point is the spectator $\zeta=-\sum k=-\sum k'$, and $(k,k')$ ranges over generic pairs of $p$-tuples with equal sums, each pair arising once up to the orderings. So $\nu_{r,p}|_{\cY_1}=0$ means that $\mathsf a_p(k;k')$ vanishes almost everywhere on the torus $\{\sum k=\sum k'\}$, hence everywhere, being a trigonometric polynomial. So $O^{(p)}$ is a sum of translation differences.
+
+Since the Jordan--Wigner map commutes with translations on even operators, $O$ is trivial.
+\end{proof}
+
+\subsection{The exact computations}\label{sec:computations}
+Proposition~\ref{prop:ranks} is the only statement of the paper that rests on computer calculations. Two programs, shipped with the paper and described in its \texttt{programs} folder, compute the stabilized coefficients $T_j(\cdot;v)$ along random integer matrices $v$ on $R+1$ sites, which are points of the complexified direction space, and reduce them modulo a prime.
+\begin{itemize}
+\item \texttt{jets\_ring.py} uses the ring of length $L=k+JR+1$, Rayleigh--Schr\"odinger perturbation theory with intermediate normalization for the right eigenvector and, with the transposed matrix, the left eigenvector, and divides power series; readings are taken on the anchored words in the letters $1$, $X$, $Z$, $XZ$ (first letter not $1$). It works modulo $p=536870909$.
+\item \texttt{jets\_open.py} uses open chains of lengths $N=k+JR$ and $N-1$, Kato's expansion of the Riesz projection evaluated on the vacuum, and the difference of the window sums of Lemma~\ref{lem:cluster}; readings are taken on all matrix units. It works modulo $p=268435399$, with other random directions.
+\end{itemize}
+Both compute ranks by Gaussian elimination over $\F_p$, order by order, and check that every coefficient annihilates the identity and that its reductions to $k-1$ sites from the left and from the right agree, as translation invariance requires; no violation occurs. In floating-point mode each program compares its series with exact diagonalization of the same finite system for a random Hermitian direction, and the error decreases by the factor $2^{J+1}$ expected from truncation at order $J$. What is exact: the final ranks in Table~\ref{tab:ranks}, which equal the upper bound $3\cdot4^{k-1}$ and so are certified by a non-zero minor. What is not exact: the floating-point validations, and the intermediate ranks, which are lower bounds for the ranks of the corresponding rational matrices. The identification of these finite-volume coefficients with those of the infinite-volume ground state is Lemma~\ref{lem:cluster} together with (Y3).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$R$ & $k$ & $3\cdot4^{k-1}$ & cumulative ranks by order, both programs\\
+\midrule
+1 & 1 & 3 & 2, 3\\
+1 & 2 & 12 & 4, 8, 9, 9, 12\\
+1 & 3 & 48 & 4, 12, 25, 35, 42, 48\\
+1 & 4 & 192 & 4, 18, 39, 76, 126, 176, 192\\
+1 & 5 & 768 & 4, 18, 51, 110, 228, 441, 684, 768\\
+2 & 1 & 3 & 2, 3\\
+2 & 2 & 12 & 4, 9, 12\\
+2 & 3 & 48 & 8, 24, 44, 48\\
+2 & 4 & 192 & 8, 32, 110, 192\\
+\bottomrule
+\end{tabular}
+\caption{Ranks of the Taylor coefficients at the product table of the readings on $k$ consecutive qubits, along random directions of range $R$. The last entry of each row is the full rank.}\label{tab:ranks}
+\end{table}

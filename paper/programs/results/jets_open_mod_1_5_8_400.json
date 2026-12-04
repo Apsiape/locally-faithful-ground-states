@@ -1,0 +1,1 @@
+{"program": "jets_open", "R": 1, "k": 5, "J": 8, "N": 13, "rays": 400, "p": 268435399, "seed": 209, "cumulative_rank_by_order": [4, 18, 51, 110, 228, 441, 684, 768], "full_rank": 768, "consistency_violations": 0}

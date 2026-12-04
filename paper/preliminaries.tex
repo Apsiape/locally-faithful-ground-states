@@ -1,0 +1,80 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Dynamics and stationarity}
+For a local operator $G$ and $A\in\cA_\loc$ put $\delta_G(A)=i\sum_{x\in\Z^d}[\tau_x(G),A]$, a finite sum. When $G=h\in\W_R$ we write $\delta_h$. The closure of $\delta_G$ generates a strongly continuous group $\alpha^G$ of $*$-automorphisms of $\cA$ commuting with translations \cite[Section~6.2]{br2}. We use the following elementary bound; $|\Lambda|$ is the number of sites of $\Lambda$.
+
+\begin{lemma}[Local analyticity]\label{lem:analytic}
+Let $G$ be supported in a set $S$ of $m$ sites, $c_G=2\|G\|m^2$, and $A\in\cA_\Lambda$. Then $\|\delta_G^n(A)\|\le\|A\|\,c_G^n\,(n+\ell-1)!/(\ell-1)!$ with $\ell=\lceil|\Lambda|/m\rceil$. Hence $\alpha^G_t(A)=\sum_n t^n\delta_G^n(A)/n!$ for $|t|<1/c_G$, and for every state $\omega$ and local $B,C$ the function $t\mapsto\omega(B\alpha^G_t(A)C)$ is real-analytic on all of $\R$.
+\end{lemma}
+\begin{proof}
+$\delta_G^n(A)$ is $i^n$ times the sum of nested commutators $[\tau_{x_n}G,[\cdots[\tau_{x_1}G,A]]]$, and a term vanishes unless $x_k+S$ meets $\Lambda\cup\bigcup_{i<k}(x_i+S)$, a set of at most $|\Lambda|+(k-1)m$ sites; this leaves at most $m(|\Lambda|+(k-1)m)$ choices of $x_k$. Each term has norm at most $(2\|G\|)^n\|A\|$, which gives the bound, since $\prod_{k=1}^n m^2(\ell+k-1)=m^{2n}(n+\ell-1)!/(\ell-1)!$. The series is therefore dominated by $\|A\|\sum_n\binom{n+\ell-1}{n}(c_G|t|)^n=\|A\|(1-c_G|t|)^{-\ell}$. Since $\alpha^G_{t_0+s}(A)=\sum_n s^n\alpha^G_{t_0}(\delta_G^n(A))/n!$ and $\alpha^G_{t_0}$ is isometric, the radius $1/c_G$ is the same at every $t_0$.
+\end{proof}
+
+A state $\omega$ is \emph{stationary under $G$} if $\omega\circ\alpha^G_t=\omega$ for all $t$. By Lemma~\ref{lem:analytic} this holds if and only if $\omega(\delta_G(A))=0$ for all $A\in\cA_\loc$: one direction is differentiation at $t=0$; for the other, $t\mapsto\omega(\alpha^G_t(A))$ is real-analytic on $\R$ with all derivatives at $0$ equal to $\omega(\delta_G^n(A))=0$. Three closure properties follow directly from this criterion. If $\omega$ is stationary under $G_1$ and $G_2$, it is stationary under $a_1G_1+a_2G_2$ for real $a_i$, and under $G_3=i\sum_y[G_1,\tau_y(G_2)]$, because $[\delta_{G_1},\delta_{G_2}]=\delta_{G_3}$ on $\cA_\loc$ by the Jacobi identity. If $\gamma$ is an automorphism commuting with translations, mapping $\cA_\loc$ onto itself and preserving $\omega$, and $\omega$ is stationary under $G$, then $\omega$ is stationary under $\gamma(G)$, since $\delta_{\gamma(G)}=\gamma\circ\delta_G\circ\gamma^{-1}$ on $\cA_\loc$. We write $\varpi$ for the tracial state, the infinite product of normalized traces; it is stationary under every $G$.
+
+\subsection{Minimizers and flat directions}
+The TI states form a weak$^*$-compact convex set, so $e(h)$ is attained. As a minimum of linear functions, $e$ is concave on $\W_R$ and $|e(h)-e(h')|\le\|h-h'\|$.
+
+\begin{lemma}[Minimizers are stationary]\label{lem:stationary}
+Every TI ground state $\omega$ of $h\in\W_R$ is stationary under $h$.
+\end{lemma}
+\begin{proof}
+Let $G$ be local and Hermitian. The state $\omega\circ\alpha^G_\varepsilon$ is translation invariant, so $\omega(\alpha^G_\varepsilon(h))\ge\omega(h)$ for all real $\varepsilon$, and the derivative at $\varepsilon=0$ vanishes: $\omega(\delta_G(h))=0$. By translation invariance of $\omega$,
+\[
+\omega(\delta_G(h))=i\sum_x\omega([\tau_x(G),h])=i\sum_x\omega([G,\tau_{-x}(h)])=-\omega(\delta_h(G)).
+\]
+Thus $\omega(\delta_h(G))=0$ for Hermitian, hence for all, local $G$.
+\end{proof}
+
+\begin{lemma}[Flatness calculus]\label{lem:flat}
+Let $U\subseteq\W_R$ be open and $O\in\W_R$.
+\begin{enumerate}[label=(\alph*)]
+\item If every $h$ in a dense subset of $U$ has a TI ground state $\omega$ with $\omega(O)=t$, then $O$ is a flat direction on $U$ with slope $t$. In particular a plateau of $O$ on $U$ with value $t$ makes $O$ flat on $U$ with slope $t$.
+\item If $O$ is flat on $U$ with slope $t$, then every TI ground state $\omega$ of every $h\in U$ satisfies $\omega(O)=t$ and is stationary under $O$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $h\in U$ and $h_n\to h$ with TI ground states $\omega_n$ of $h_n$ reading $t$. A weak$^*$ limit point $\omega$ of $(\omega_n)$ is translation invariant, reads $t$, and $\omega(h)=\lim\omega_n(h_n)=\lim e(h_n)=e(h)$. So every $h\in U$ has a ground state reading $t$. On a segment $\phi(s)=e(h+sO)$, $s\in J$, inside $U$, choose for each $s$ such a ground state $\omega_s$ of $h+sO$; then $\phi(s')\le\omega_s(h+s'O)=\phi(s)+(s'-s)t$ for all $s'\in J$. Applying this at $s$ and at $s'$ gives $\phi(s')=\phi(s)+(s'-s)t$.
+
+(b) Let $h\in U$ and $s_0>0$ with $h+[-s_0,s_0]O\subseteq U$. For a TI ground state $\omega$ of $h$ and $|s|\le s_0$, $e(h)+st=e(h+sO)\le\omega(h+sO)=e(h)+s\omega(O)$; taking $s=\pm s_0$ gives $\omega(O)=t$. Then $\omega(h+s_0O)=e(h+s_0O)$, so $\omega$ is a ground state of both $h$ and $h+s_0O$, stationary under both by Lemma~\ref{lem:stationary}, and hence under $O$.
+\end{proof}
+
+\subsection{Onsite covariance}
+For $u\in U(q)$ let $\Gamma_u$ be the automorphism acting on $\cA_\Lambda$ by conjugation with $u^{\otimes\Lambda}$. It commutes with translations and preserves $\W_R$. Since $\omega\mapsto\omega\circ\Gamma_u$ permutes the TI states, $e(\Gamma_u(h))=e(h)$, and $\omega$ is a TI ground state of $h$ exactly when $\omega\circ\Gamma_u$ is one of $\Gamma_u^{-1}(h)$.
+
+\begin{lemma}[Rotation orbit]\label{lem:orbit}
+Let $O\in\W_R$ be flat with slope $t$ on an open set $U$. There is an open ball $U_1\subseteq U$ such that $\omega(\Gamma_u(O))=t$ for every $u\in U(q)$, every $h\in U_1$ and every TI ground state $\omega$ of $h$. The set $\cF$ of all $O'\in\W_R$ for which some $t'$ satisfies $\omega(\Gamma_u(O'))=t'$ for all such $u,h,\omega$ is a real vector space, invariant under every $\Gamma_u$, containing $O$ and every trivial element of $\W_R$, and each $O'\in\cF$ is flat on $U_1$.
+\end{lemma}
+\begin{proof}
+Fix $h_0\in U$. By continuity of $(u,h)\mapsto\Gamma_u(h)$ there are an open ball $U_1\ni h_0$ and a neighbourhood $N=N^{-1}$ of $1$ in $U(q)$ with $\Gamma_u(U_1)\subseteq U$ for $u\in N$. For $h\in U_1$, a TI ground state $\omega$ of $h$ and $u\in N$, the state $\omega\circ\Gamma_u$ is a TI ground state of $\Gamma_u^{-1}(h)\in U$, so $\omega(\Gamma_u(O))=t$ by Lemma~\ref{lem:flat}(b). The function $u\mapsto\omega(\Gamma_u(O))$ is a polynomial in the entries of $u$ and $\bar u$, hence real-analytic on the connected group $U(q)$, and it is constant on $N$; so it equals $t$ everywhere. The statements about $\cF$ follow from the definition, and flatness of its elements from Lemma~\ref{lem:flat}(a).
+\end{proof}
+
+\subsection{Triviality and periodic products}
+For a period $L$ and onsite pure states $\phi=(\phi_x)$ indexed by $(\Z/L\Z)^d$, let $\omega_\phi$ be the average over translations of $(\Z/L\Z)^d$ of the $L$-periodic product state $\bigotimes_x\phi_{x\bmod L}$; it is a TI state. Fix a basis $E_0=1,E_1,\dots,E_{q^2-1}$ of the Hermitian $q\times q$ matrices, orthogonal for the trace form. For $d=1$ a word on $\{0,\dots,k-1\}$ is $E_w=E_{w_0}\otimes\cdots\otimes E_{w_{k-1}}$, and it is \emph{anchored} if $w_0\ne0$.
+
+\begin{lemma}[Anchored words]\label{lem:anchored}
+Let $d=1$ and $O\in\cA_{\{0,\dots,k-1\}}$. Then $O=c+\sum_w c_wE_w+D$ with $w$ ranging over anchored words and $D$ a sum of translation differences, and the following are equivalent: (i) $O$ is trivial; (ii) all $c_w$ vanish; (iii) for some, equivalently every, $L\ge2k-1$ the function $\phi\mapsto\omega_\phi(O)$ on pure states is constant.
+\end{lemma}
+\begin{proof}
+A word whose first non-identity letter sits at position $a$ equals $\tau_a(E_{w'})$ with $w'$ anchored, and $\tau_a(E_{w'})-E_{w'}$ is a sum of differences $\tau_1(X)-X$; this gives the decomposition. Write $\phi_x(E)=\langle\phi_x,E\phi_x\rangle$. Then
+\[
+\omega_\phi(O)=c+\frac1L\sum_{j\in\Z/L\Z}\sum_wc_w\prod_{i:\,w_i\ne0}\phi_{j+i}(E_{w_i}).
+\]
+For $L\ge2k-1$ the monomials indexed by $(j,w)$ are distinct: the support $\{j+i:w_i\ne0\}$ lies in a cyclic interval of length $k$ beginning at $j$, which determines $j$ because two such intervals each containing the other's first point coincide when $L\ge2k-1$. The functions $\phi\mapsto\phi(E_a)$, $0\le a<q^2$, are linearly independent on pure states, since $\langle\phi,M\phi\rangle=0$ for all $\phi$ forces $M=0$; so products over distinct sites are linearly independent too. Hence $\omega_\phi(O)$ is constant exactly when all $c_w=0$, proving (ii)$\Leftrightarrow$(iii). If all $c_w=0$, $O$ is a constant plus differences and is trivial; if some $c_w\ne0$, two of the TI states $\omega_\phi$ differ on $O$.
+\end{proof}
+
+\begin{lemma}[The tracial state]\label{lem:trace}
+Let $d\ge1$ and $h\in\W_R$. If $\varpi$ is a TI ground state of $h$, then $\omega_\phi(h)=\varpi(h)$ for every period $L\ge R+1$ and all pure $\phi$.
+\end{lemma}
+\begin{proof}
+Choose the $\phi_x$ independent and distributed by the unitarily invariant measure on pure states, whose mean is $1/q$. For $L\ge R+1$ the sites of every translate of the box $\cB$ have distinct residues, so the expectation of $\omega_\phi(h)$ is $\varpi(h)$. The continuous function $\phi\mapsto\omega_\phi(h)$ is at least $e(h)=\varpi(h)$ everywhere; if it exceeded $\varpi(h)$ somewhere, it would on an open set of positive measure, and its mean would exceed $\varpi(h)$.
+\end{proof}
+
+\subsection{Ergodic states}
+The quasi-local algebra is separable and the translations are asymptotically abelian. Consequently every TI state has an ergodic decomposition $\omega=\int\eta\,d\mu(\eta)$, with $\mu$ carried by extremal TI states (for $d=1$, the states ergodic along $e=1$ defined below); the TI state space is a simplex \cite[Section~4.3]{br1}. If $\omega$ minimizes $h$, then $\eta(h)\ge e(h)$ and $\int\eta(h)\,d\mu=e(h)$, so $\mu$-almost every component also minimizes $h$.
+
+For a direction $e\in\Z^d$, a state invariant under $\tau_e$ is \emph{ergodic along $e$} if it is extremal among $\tau_e$-invariant states. For such a state $\sigma$ and local $A,B$,
+\begin{equation}\label{eq:cluster}
+\lim_{N\to\infty}\frac1N\sum_{n=1}^N\sigma\bigl(A\,\tau_{ne}(B)\bigr)=\sigma(A)\sigma(B),
+\end{equation}
+by the mean ergodic theorem in the GNS representation and asymptotic abelianness of the translations \cite[Example~4.3.5 and Theorem~4.3.17]{br1}. If $\cS$ is a nonempty weak$^*$-closed face of the compact convex set of $\tau_e$-invariant states, an extreme point of $\cS$, which exists by the Krein--Milman theorem, is ergodic along $e$. Automorphisms commuting with $\tau_e$ map ergodic states to ergodic states.

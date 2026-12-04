@@ -1,0 +1,74 @@
+\section{Generic local faithfulness}\label{sec:faithful}
+We prove Theorem~\ref{thm:A} in two steps: one explicit interaction has no TI stationary state with a local null vector (Lemma~\ref{lem:reference}), and the existence of such a null vector for some stationary state is an algebraic condition on the interaction that therefore fails off a proper algebraic set (Section~\ref{sec:transfer}). A local operator $F$ \emph{annihilates} a state $\omega$ if $\omega(F^*F)=0$; a marginal on a finite set $\Lambda$ is singular exactly when some $F=|e\rangle\langle\psi|\ne0$ in $\cA_\Lambda$ annihilates $\omega$.
+
+\subsection{A reference interaction on the chain}
+Let $A,B,C$ be Hermitian $q\times q$ matrices with
+\begin{enumerate}[label=(R\arabic*)]
+\item $[A,B]$ invertible;
+\item $A$ has simple spectrum $\lambda_1,\dots,\lambda_q$ whose $q(q-1)$ differences $\lambda_i-\lambda_j$, $i\ne j$, are distinct, and so has $B$, with spectrum $\mu_1,\dots,\mu_q$;
+\item for $i\ne j$, with $B_{ij},C_{ij}$ the entries in an eigenbasis of $A$: if $B_{ij}=0$ then $C_{ij}\ne0$, and otherwise the numbers $|C_{ij}+B_{ij}\lambda_k|^2$, $1\le k\le q$, are non-zero and pairwise distinct; and the same with $A,B$ interchanged and $\lambda$ replaced by $\mu$.
+\end{enumerate}
+Such matrices exist. Take $A$ diagonal with entries $2,4,\dots,2^q$. Condition (R1) and condition (R2) for $B$ are the non-vanishing of non-zero polynomials in the entries of $B$: for (R2) use the symmetric function $\prod(\mu_i-\mu_j-\mu_k+\mu_l)$ over ordered pairs $(i,j)\ne(k,l)$ with $i\ne j$, $k\ne l$, which is non-zero at $B=A$; for (R1), $\det[A,B]\ne0$ when $B$ couples disjoint pairs of basis vectors by non-zero entries, with, for odd $q$, one triple whose cyclic product of entries $B_{12}B_{23}B_{31}$ is not real, since the determinant on that triple is $2i(\lambda_1-\lambda_2)(\lambda_2-\lambda_3)(\lambda_3-\lambda_1)\operatorname{Im}(B_{12}B_{23}B_{31})$. Each condition in (R3) is the non-vanishing of a non-zero real polynomial in $C$, for instance $|c+b\lambda_k|^2-|c+b\lambda_l|^2=2(\lambda_k-\lambda_l)\operatorname{Re}(c\bar b)+|b|^2(\lambda_k^2-\lambda_l^2)$. For $q=2$ the choice $A=X$, $B=Y$, $C=3X+2Y$ satisfies (R1)--(R3): the numbers in (R3) are $\{1,9\}$ and $\{4,16\}$.
+
+The reference interaction is $h_0=A\otimes B+C\otimes1\in\W_1\subseteq\W_R$, with Hamiltonian $H=\sum_j(A_jB_{j+1}+C_j)$.
+
+\begin{lemma}\label{lem:reference}
+No TI stationary state of $h_0$ is annihilated by a non-zero local operator.
+\end{lemma}
+\begin{proof}
+Suppose a TI stationary state $\omega$ is annihilated by a local $F\ne0$. The TI states $\sigma$ with $\sigma(\alpha_t(F)^*\alpha_t(F))=0$ for all real $t$ form a weak$^*$-closed face containing $\omega$, so they have an extreme point $\sigma$, which is ergodic (Section~\ref{sec:prelim}); here $\alpha=\alpha^{h_0}$. The states $\sigma_t=\sigma\circ\alpha_t$ are ergodic too. Let $\cD$ be the set of local $G$ with $\sigma_t(G^*G)=0$ for all $t$. It is a linear space, translation invariant, contains $F$, and satisfies $XG\in\cD$ for local $X$ and $G\in\cD$, so it contains $[G,G']$ for $G,G'\in\cD$. It is invariant under $\delta=\delta_{h_0}$: the vector $\pi_\sigma(\alpha_t(G))\Omega_\sigma$ vanishes for all $t$, and its derivative is $\pi_\sigma(\alpha_t(\delta G))\Omega_\sigma$.
+
+\emph{The bridge.} For $G\in\cD$ let $r(G)$ and $l(G)$ be the largest and smallest sites of its support. Take $F,G\in\cD$, $r=r(F)$, $l=l(G)$, $n\ge1$, and $G_n=\tau_{r+n-l}(G)$, whose support begins at $r+n$. In $\delta^n(F)=i^n[H,[H,\dots,[H,F]]]$ a nested commutator can fail to commute with $G_n$ only if its support reaches $r+n$; each step adds at most one site on the right, so every step must use the outward bond $A_{r+k-1}B_{r+k}$. Computing this single term (Figure~\ref{fig:bridge}),
+\[
+[\delta^n(F),G_n]=i^n\,[A_r,F]\cdot[A,B]_{r+1}\cdots[A,B]_{r+n-1}\cdot\tau_{r+n-l}([B_l,G]),
+\]
+a product of operators with disjoint supports, which lies in $\cD$. With $c>0$ the least eigenvalue of $[A,B]^*[A,B]$, positivity of the commuting factors gives
+\[
+\sigma_t\bigl(P_F\,\tau_{r+n-l}(Q_G)\bigr)\le c^{1-n}\,\sigma_t\bigl([\delta^n(F),G_n]^*[\delta^n(F),G_n]\bigr)=0,
+\]
+where $P_F=[A_r,F]^*[A_r,F]$ and $Q_G=[B_l,G]^*[B_l,G]$. Averaging over $n$ and using \eqref{eq:cluster} for the ergodic state $\sigma_t$ gives $\sigma_t(P_F)\sigma_t(Q_G)=0$ for all $t$.
+
+\emph{The alternative.} Either (i) $[A_{r(F)},F]\in\cD$ for every $F\in\cD$, or (ii) $[B_{l(G)},G]\in\cD$ for every $G\in\cD$. Indeed, if (i) fails for some $F$, then $\sigma_t(P_F)>0$ for $t$ in an open interval, by continuity, so $\sigma_t(Q_G)=0$ there for every $G\in\cD$; by Lemma~\ref{lem:analytic} the function $t\mapsto\sigma_t(Q_G)$ is real-analytic on $\R$, so it vanishes identically and (ii) holds.
+
+\emph{Stripping a site.} Assume (i); case (ii) is the mirror image, with $A$ and $B$ interchanged. Fix $r$ and let $\cD_r$ be the elements of $\cD$ supported in $(-\infty,r]$. By (i), $\Ad A_r=[A_r,\cdot\,]$ maps $\cD_r$ into itself (the commutator vanishes if $r(F)<r$). Let $\delta_r$ be the derivation of $H_r=\sum_{j<r}A_jB_{j+1}+\sum_{j\le r}C_j$. For $F\in\cD_r$, $\delta(F)-\delta_r(F)=i[A_r,F]B_{r+1}=iB_{r+1}[A_r,F]\in\cD$, so $\delta_r$ maps $\cD_r$ into itself, and so does $[\delta_r,\Ad A_r]=i\Ad[H_r,A_r]$. Hence the complex Lie algebra $\cL$ of operators $X$ on the sites $r-1,r$ with $[X,\cD_r]\subseteq\cD_r$ contains $A_r$ and $K_r=[H_r,A_r]=[A_{r-1}B_r+C_r,A_r]$. In an eigenbasis $(e_{ij})$ of $A$ at site $r$,
+\[
+K_r=\sum_{i\ne j}(\lambda_j-\lambda_i)\,D_{ij}\otimes e_{ij},\qquad D_{ij}=C_{ij}+B_{ij}A_{r-1},
+\]
+and $(\Ad A_r)^mK_r$ multiplies the $(i,j)$ term by $(\lambda_i-\lambda_j)^m$. By (R2) and Vandermonde interpolation every $D_{ij}\otimes e_{ij}$ lies in $\cL$. The $D_{ij}$ are functions of $A_{r-1}$ with $D_{ji}=D_{ij}^*$, so $[D_{ij}\otimes e_{ij},D_{ji}\otimes e_{ji}]=|D_{ij}|^2\otimes(e_{ii}-e_{jj})$ and repeated brackets with $D_{ij}\otimes e_{ij}$ give $|D_{ij}|^{2m}D_{ij}\otimes e_{ij}$ for all $m$. By (R3) the eigenvalues $d_k=C_{ij}+B_{ij}\lambda_k$ of $D_{ij}$ are non-zero and either all equal ($B_{ij}=0$) or have distinct moduli, so a polynomial $p$ with $p(|d_k|^2)d_k=1$ gives $1\otimes e_{ij}\in\cL$. Brackets of off-diagonal matrix units give every traceless matrix at site $r$. Thus for $F\in\cD_r$ and every matrix $E$ at site $r$, both $EF$ and $[E,F]$, hence $FE$, lie in $\cD_r$. Writing $F=\sum_{ij}F_{ij}\otimes e_{ij}$ with $F_{ij}$ supported left of $r$, $\sum_ke_{ki}Fe_{jk}=F_{ij}\otimes1\in\cD$. If $F\ne0$ some $F_{ij}\ne0$, with smaller support. Iterating from $r=r(F)$ produces a non-zero scalar in $\cD$, which annihilates no state. This contradiction proves the lemma. For the qubit reference the operators are explicit: $K_r=-2i(2+X_{r-1})Z_r$, and $1=\tfrac{13}{12}(2+X)-\tfrac1{12}(2+X)^3$; on the left, $[A_lB_{l+1}+C_l,B_l]=2i(3+Y_{l+1})Z_l$ and $1=\tfrac7{12}(3+Y)-\tfrac1{48}(3+Y)^3$.
+\end{proof}
+
+\subsection{From one interaction to almost all}\label{sec:transfer}
+\begin{proof}[Proof of Theorem~\ref{thm:A} for $d=1$]
+Fix $k$, the interval $I=\{0,\dots,k-1\}$, a unit vector $e\in(\C^q)^{\otimes k}$, and identify $\W_R\otimes\C$ with all complex matrices on the box. For a complex matrix $h$ and a row vector $w\in((\C^q)^{\otimes k})^*$ put $F_w=|e\rangle w\in\cA_I$ and $T_{j,x}(h,w)=\delta_h^j(\tau_x(F_w))$, where $\delta_h(G)=i\sum_y[\tau_y(h),G]$ is defined by the same formula for non-Hermitian $h$. The matrix entries of $T_{j,x}$ are polynomials in the entries of $h$ and $w$, linear in $w$.
+
+If a TI stationary state $\omega$ of a Hermitian $h$ has a singular marginal on $I$, choose $w\ne0$ with $\omega(F_w^*F_w)=0$. Then $\pi_\omega(\alpha^h_t(\tau_xF_w))\Omega_\omega=0$ for all $t$ and $x$, and differentiating at $t=0$ shows that every $T_{j,x}(h,w)$ annihilates $\omega$. For a finite list of pairs $(j,x)$ and a finite window $\Lambda$ containing the supports, this means that the stacked matrix $[T_{j,x}(h,w)]_{(j,x)}$ on $(\C^q)^{\otimes\Lambda}$ kills the range of the marginal density matrix $\rho_\Lambda\ne0$, so all its maximal minors vanish. These minors are polynomials in $(h,w)$, homogeneous in $w$.
+
+At the reference $h_0$ some finite list admits no common pair $(w\ne0,\xi\ne0)$ with $T_{j,x}(h_0,w)\xi=0$ for all pairs in the list. Otherwise, for nested lists $\mathcal T_N$ exhausting all pairs and windows $\Lambda_N$, there are unit $w_N$ and unit $\xi_N\in(\C^q)^{\otimes\Lambda_N}$ annihilated by the list $\mathcal T_N$. Pass to $w_N\to w$, extend the vector states of $\xi_N$ to states $\rho_N$ of $\cA$, and take a weak$^*$ limit point $\rho$. Since $T_{j,x}(h_0,\cdot)$ is linear, $\rho(T_{j,x}(h_0,w)^*T_{j,x}(h_0,w))=0$ for all $(j,x)$. By Lemma~\ref{lem:analytic} the vector $t\mapsto\pi_\rho(\alpha_t(\tau_xF_w))\Omega_\rho$ is real-analytic on $\R$ with vanishing derivatives at $0$, so it vanishes: $F_w$ and its translates annihilate every $\rho\circ\alpha_t$. The states with this property form a weak$^*$-closed convex set invariant under translations and under $\alpha$; averaging first over translations and then over time, and taking limit points, produces a TI stationary state of $h_0$ annihilated by $F_w\ne0$, contrary to Lemma~\ref{lem:reference}.
+
+For this list let $Z\subseteq(\W_R\otimes\C)\times\mathbb P((\C^q)^{\otimes k})^*$ be the common zero set of the maximal minors, a closed algebraic set since they are homogeneous in $w$. The projection of $Z$ to the first factor is Zariski closed, by the completeness of projective space, and it misses $h_0$. So some polynomial $P$ vanishes on the projection with $P(h_0)\ne0$. On the real space $\W_R$, $P_k=|P|^2$ is a real polynomial with $P_k(h_0)\ne0$, and every $h$ with a TI stationary state singular on $I$ satisfies $P_k(h)=0$. A singular marginal on any interval of $k$ sites is, by translation invariance, singular on $I$.
+\end{proof}
+
+\subsection{Two lines in the plane}
+\begin{proof}[Proof of Theorem~\ref{thm:A} for $d=2$]
+Let $\varepsilon$ be one of $(1,0)$, $(0,1)$, $(1,1)$, $(1,-1)$; the lines $x+\Z\varepsilon$ partition $\Z^2$ and are ordered by a transverse coordinate, and the bond $\{0,\varepsilon\}$ fits in a translate of the box. Use the reference $H=\sum_{x\in\Z^2}(A_xB_{x+\varepsilon}+C_x)$, a copy of the chain reference on every line. Once the analogue of Lemma~\ref{lem:reference} is proved for operators supported on two lines, the transfer argument above applies verbatim, with windows in $\Z^2$ and Lemma~\ref{lem:analytic} in two dimensions.
+
+Suppose a TI stationary state $\omega$ is annihilated by $F\ne0$ supported on two lines. Let $\sigma$ be an extreme point of the face of $\tau_\varepsilon$-invariant states annihilated by $\alpha_t(\tau_xF)$ for all $t\in\R$ and $x\in\Z^2$; it contains $\omega$, and $\sigma$ and all $\sigma_t$ are ergodic along $\varepsilon$. Define $\cD$ as before; it contains every $\tau_xF$, $x\in\Z^2$, and is invariant under $\tau_\varepsilon$ and $\delta$.
+
+Fix a line $\ell$. Let $F_-\in\cD$ meet $\ell$ and be supported on $\ell$ and the lines below it, and let $G_+\in\cD$ meet $\ell$ and be supported on $\ell$ and the lines above it. Translate $G_+$ along $\varepsilon$ so that its part on $\ell$ begins $n$ steps beyond the end of the part of $F_-$ on $\ell$. A nested commutator of $n$ terms of $H$ can reach this translate only along $\ell$, since terms on other lines never cross between lines and would use up steps; so the bridge identity holds with the factors on $\ell$, and averaging along $\varepsilon$ gives the alternative: either (i) $[A_r,F_-]\in\cD$ for every such $F_-$, with $r$ the last site of $F_-$ on $\ell$, or (ii) the mirror statement for every such $G_+$. In case (i) consider the region consisting of the lines below $\ell$ and the sites of $\ell$ up to $r$. Exactly one bond of $H$ leaves it, the bond from $r$ along $\ell$, so the stripping argument applies verbatim and removes, one at a time, all sites on $\ell$ of any element of $\cD$ supported in the region.
+
+Translate $F$ transversally so that its upper line is $\ell$ in case (i), or its lower line is $\ell$ in case (ii), and strip $\ell$. This leaves a non-zero element $F'\in\cD$ supported on a single line $\ell'$. A weak$^*$ limit point of $T^{-1}\int_0^T\sigma_t\,dt$ is $\tau_\varepsilon$-invariant, stationary and annihilated by $F'$, and its restriction to $\ell'$ is a TI stationary state of the chain reference, since the lines evolve independently. This contradicts Lemma~\ref{lem:reference}.
+\end{proof}
+
+The argument does not extend directly to three or more lines: after one line is stripped, the remaining operator is annihilated by an ergodic state along $\varepsilon$ that may distinguish the remaining lines, and the transverse translates used above are lost.
+
+\subsection{Consequences}
+\begin{corollary}\label{cor:A}
+Let $\Lambda$ be an interval of $k$ sites ($d=1$) or a finite subset of two parallel lines as in Theorem~\ref{thm:A} ($d=2$), and let $P_\Lambda$ be the corresponding polynomial.
+\begin{enumerate}[label=(\alph*)]
+\item If $P_\Lambda(h)\ne0$, no TI ground state of $h$ is annihilated by a non-zero operator in $\cA_\Lambda$. In particular no TI ground state of $h$ is a zero-energy ground state of $\sum_x\tau_x(P)$ for a non-zero $P\ge0$ in $\cA_\Lambda$, and none has marginals of rank less than $q^{|\Lambda|}$ on $\Lambda$; for $d=1$, off the zero sets of all $P_k$ no TI ground state is a matrix-product state of finite bond dimension $D$, whose $k$-site marginals have rank at most $D^2$, since their ranges lie in the span of the $D^2$ vectors $\sum_{i_1,\dots,i_k}(A^{i_1}\cdots A^{i_k})_{\alpha\beta}|i_1\cdots i_k\rangle$ \cite{fnw}.
+\item If $O\in\cA_\Lambda$ and $O-t\ge0$, $O\ne t$, then every $h$ having a TI ground state $\omega$ with $\omega(O)=t$ satisfies $P_\Lambda(h)=0$. Hence $O$ has no plateau with value $t$ on any open set, and if $O\in\W_R$ it is not a flat direction with slope $t$ on any open set.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) is Theorem~\ref{thm:A} with the ground states being stationary (Lemma~\ref{lem:stationary}). For (b), $\omega(O-t)=0$ with $O-t\ge0$ non-zero means that $(O-t)^{1/2}$ annihilates $\omega$. A plateau with value $t$ would put a dense subset of an open set into the zero set of $P_\Lambda$, which is closed and nowhere dense. If $O\in\W_R$ were flat with slope $t$ on $U$, every TI ground state of every $h\in U$ would read $t$ (Lemma~\ref{lem:flat}(b)).
+\end{proof}

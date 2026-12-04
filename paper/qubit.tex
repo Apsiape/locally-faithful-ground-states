@@ -1,0 +1,68 @@
+\section{The nearest-neighbour qubit chain}\label{sec:qubit}
+In this section $d=1$, $q=2$ and $R=1$. We write $\sigma^1,\sigma^2,\sigma^3=X,Y,Z$; a rotation $\Gamma_u$ acts on Pauli vectors through $R(u)\in SO(3)$. Let $\mathcal T_1\subseteq\W_1$ be the trivial elements, the constants and the differences $\sigma^a_1-\sigma^a_0$. By Lemma~\ref{lem:anchored}, the twelve classes of $\sigma^a_0$ and $\sigma^a_0\sigma^b_1$ form a basis of $\W_1/\mathcal T_1$. For $v,w\in\R^3$ and a real $3\times3$ matrix $Q$ put
+\[
+B_v=v\cdot\sigma_0,\qquad D_w=w\cdot(\sigma_0\times\sigma_1),\qquad Q_{01}=\sum_{a,b}Q_{ab}\sigma^a_0\sigma^b_1 .
+\]
+Every $O\in\W_1$ is, modulo $\mathcal T_1$, of the form $\kappa K+B_v+D_w+Q_{01}$ with $Q$ symmetric and traceless; under rotations $B_v\mapsto B_{Rv}$, $D_w\mapsto D_{Rw}$, $Q\mapsto RQR^{\mathsf T}$, and these are the isotypic components of spin $0$, $1$, $1$ and $2$.
+
+We use the Majorana operators of \eqref{eq:jw}. For $k=j+1$ they give
+\begin{equation}\label{eq:bonds}
+X_jX_{j+1}=-ib_ja_{j+1},\quad Y_jY_{j+1}=ia_jb_{j+1},\quad X_jY_{j+1}=-ib_jb_{j+1},\quad Y_jX_{j+1}=ia_ja_{j+1}.
+\end{equation}
+A sum $H=-i\sum_j\gamma^\alpha_j\gamma^\beta_{j+1}$ with species $\alpha,\beta\in\{a,b\}$ acts by $\delta_H(\gamma^\mu_m)=2\delta_{\beta\mu}\gamma^\alpha_{m-1}-2\delta_{\alpha\mu}\gamma^\beta_{m+1}$, by the anticommutation relations. For a TI state $\omega$ on $\cA_+$, extended by zero on odd elements to a state of the Majorana algebra, the matrix $G^{\mu\nu}_{mn}=\omega(\gamma^\mu_m\gamma^\nu_n)$ is a bounded operator on $\ell^2(\Z\times\{a,b\})$, since $|\omega(\gamma(f)^*\gamma(g))|\le2\|f\|\|g\|$ for $\gamma(f)=\sum f_m\gamma_m$. It is a block Toeplitz matrix with a $2\times2$ symbol $\hat G(\theta)\in L^\infty$, and $G^{\mu\nu}_{0l}\to0$ as $|l|\to\infty$, the columns being square-summable.
+
+\begin{lemma}[Spin two]\label{lem:spin2}
+A TI state stationary under $X_0X_1-Y_0Y_1$ and under $X_0Y_1+Y_0X_1$ has $\omega(Z_0)=0$.
+\end{lemma}
+\begin{proof}
+If $\delta(\gamma_m)=\sum_kA_{mk}\gamma_k$ with $A$ real, banded and antisymmetric, stationarity applied to $\gamma_m\gamma_n$ gives $(AG-GA)_{mn}=0$; for $m=n$ this is automatic. By \eqref{eq:bonds} the two interactions are $-i(b_ja_{j+1}+a_jb_{j+1})$ and $-i(b_jb_{j+1}-a_ja_{j+1})$, whose generators have symbols $-4i\sin\theta\,\sigma_x$ and $4i\sin\theta\,\sigma_z$ in the species index. So $\hat G(\theta)$ commutes with $\sigma_x$ and $\sigma_z$ for almost every $\theta$ and is scalar. Its off-diagonal species block vanishes, so $\omega(a_mb_n)=0$ for all $m,n$, and $\omega(Z_0)=-i\omega(a_0b_0)=0$.
+\end{proof}
+
+\begin{lemma}[Onsite and chirality together]\label{lem:multiplet}
+Let $\beta\in\R$. A TI state stationary under $Z_0+\beta D_{e_3}$ has $\omega(X_0X_1-Y_0Y_1)=\omega(X_0Y_1+Y_0X_1)=0$.
+\end{lemma}
+\begin{proof}
+With $c_j=(a_j+ib_j)/2$ we have $Z_j=1-2c_j^*c_j$ and, by \eqref{eq:bonds}, $X_jY_{j+1}-Y_jX_{j+1}=2i(c_{j+1}^*c_j-c_j^*c_{j+1})$, so the interaction is number conserving and $\delta(c_m)=2ic_m-2\beta(c_{m+1}-c_{m-1})$. The matrix $F_{mn}=\omega(c_mc_n)$ is bounded and Toeplitz, and stationarity gives $EF+FE^{\mathsf T}=0$ for the Toeplitz matrix $E$ of $\delta$, whose symbol is $\hat E(\theta)=2i-4i\beta\sin\theta$. In symbols, $(\hat E(\theta)+\hat E(-\theta))\hat F(\theta)=4i\hat F(\theta)=0$, so $F=0$. Finally $X_jX_{j+1}-Y_jY_{j+1}=-2(c_jc_{j+1}-c_j^*c_{j+1}^*)$ and $X_jY_{j+1}+Y_jX_{j+1}=2i(c_jc_{j+1}+c_j^*c_{j+1}^*)$ involve only $F$ and its adjoint.
+\end{proof}
+
+\begin{lemma}[Chirality]\label{lem:chirality}
+Let $\omega$ be a TI state, ergodic, stationary under $D_n$ and with $\omega(D_n)=0$ for every unit vector $n$. Put $m=\omega(\sigma_0)$. Then the marginal of $\omega$ on $\{0,1\}$ is $\rho\otimes\rho$ with $\rho=\frac12(1+m\cdot\sigma)$.
+\end{lemma}
+\begin{proof}
+Let $C_{ab}=\omega(\sigma^a_0\sigma^b_1)$; since $\omega(D_n)=0$ for all $n$, $C$ is symmetric. By \eqref{eq:bonds}, $D_{e_3}=-i(b_0b_1+a_0a_1)$, so its dynamics moves each species by $\delta(\gamma^\mu_m)=2(\gamma^\mu_{m-1}-\gamma^\mu_{m+1})$. Fix species $\mu_1,\dots,\mu_4$ and let $F(x)=\omega(\gamma^{\mu_1}_{x_1}\cdots\gamma^{\mu_4}_{x_4})$ for $x\in\Z^4$, and $G_{ij}=\omega(\gamma^{\mu_i}_{x_i}\gamma^{\mu_j}_{x_j})$. With $T_i$ the shift of $x_i$, stationarity gives $\sum_i(T_i-T_i^{-1})F=0$ and translation invariance gives $T_1T_2T_3T_4F=F$. On such functions
+\[
+T_1T_2T_3\sum_{i=1}^4(T_i-T_i^{-1})=(1-S_1)(1-S_2)(1-S_3),\qquad S_1=T_1T_2,\ S_2=T_1T_3,\ S_3=T_2T_3,
+\]
+as one checks by expanding both sides with $T_4=(T_1T_2T_3)^{-1}$. Let $F_c=F-(G_{12}G_{34}-G_{13}G_{24}+G_{14}G_{23})$. Each of the three products is fixed by one $S_i$, so $(1-S_1)(1-S_2)(1-S_3)F_c=0$. The Ces\`aro mean of $S_1^nF$ is $N^{-1}\sum_n\omega(\tau_n(\gamma_{x_1}\gamma_{x_2})\gamma_{x_3}\gamma_{x_4})$, which tends to $G_{12}G_{34}$ by \eqref{eq:cluster}, the even bilinears being local spin operators; the crossed products evaluated at shifted points tend to zero by decay of $G$. So the Ces\`aro means of $S_1^nF_c$ tend to zero pointwise, and likewise for $S_2$ and $S_3$, where moving the bilinears together produces the signs $-1$ and $+1$ of the corresponding products. Now $g=(1-S_2)(1-S_3)F_c$ is $S_1$-invariant, hence equal to its own Ces\`aro mean $(1-S_2)(1-S_3)\,N^{-1}\sum_nS_1^nF_c\to0$; so $g=0$. In the same way $(1-S_3)F_c=0$ and then $F_c=0$: the four-point functions obey Wick's rule exactly.
+
+For the Majoranas of sites $0,1$, \eqref{eq:jw} and \eqref{eq:bonds} turn Wick's rule into
+\[
+C_{33}=m_3^2+C_{21}C_{12}-C_{11}C_{22}.
+\]
+The same holds for $\omega\circ\Gamma_u$, that is, in every right-handed orthonormal frame. As $C$ is symmetric and $\cof(R^{\mathsf T}CR)=R^{\mathsf T}\cof(C)R$ for rotations, the quadratic form of $C+\cof(C)-mm^{\mathsf T}$ vanishes on all unit vectors, so $C+\cof(C)=mm^{\mathsf T}$. Since $\cof(C)$ is a polynomial in $C$, $C$ commutes with $mm^{\mathsf T}$; in a common eigenbasis with $m$ along the third axis (any eigenaxis if $m=0$), $C=\operatorname{diag}(c_1,c_2,c_3)$ with
+\[
+c_1+c_2c_3=0,\qquad c_2+c_1c_3=0,\qquad c_3+c_1c_2=|m|^2 .
+\]
+The first two give $(c_1-c_2)(1-c_3)=(c_1+c_2)(1+c_3)=0$. Here $|c_3|\le1$. If $|c_3|<1$ then $c_1=c_2=0$. If $c_3=\pm1$, the state is supported on the eigenspace $\sigma^3_j\sigma^3_{j+1}=c_3$ of every bond, so its marginal on three sites is supported on the span of two basis vectors related by flipping all three spins, and $\sigma^1_0\sigma^1_1$, $\sigma^2_0\sigma^2_1$, which flip only two, have zero expectation; again $c_1=c_2=0$. In both cases $c_3=|m|^2$, so $C=mm^{\mathsf T}$ and the marginal is $\frac14(1+m\cdot\sigma_0+m\cdot\sigma_1+\sum_{ab}m_am_b\sigma^a_0\sigma^b_1)=\rho\otimes\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:pureproduct}
+The set of $h\in\W_1$ having a TI ground state of the form $\psi^{\otimes\Z}$ with $\psi$ a unit vector has Lebesgue measure zero.
+\end{lemma}
+\begin{proof}
+Let $\psi^\perp\perp\psi$ be a unit vector. If $\psi^{\otimes\Z}$ is a TI ground state of $h$, it is stationary (Lemma~\ref{lem:stationary}); testing $\omega(\delta_h(G))=0$ with $G=|\psi^\perp\rangle\langle\psi|_0$ and with $G=|\psi^\perp\rangle\langle\psi|_0\otimes|\psi^\perp\rangle\langle\psi|_1$ gives
+\[
+\langle\psi\psi|h|\psi^\perp\psi\rangle+\langle\psi\psi|h|\psi\psi^\perp\rangle=0,\qquad\langle\psi\psi|h|\psi^\perp\psi^\perp\rangle=0 .
+\]
+For fixed $\psi$ these are four independent real linear conditions on the sixteen-dimensional space $\W_1$. In local smooth charts of the two-dimensional space of $\psi$, the pairs $(\psi,h)$ satisfying them form a smooth manifold of dimension $2+12=14$, whose smooth image in $\W_1$ has measure zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $O\in\W_1$ be flat on $U$ and let $U_1$ and $\cF$ be as in Lemma~\ref{lem:orbit}. Since $\cF$ is a rotation-invariant subspace of the finite-dimensional space $\W_1$ containing $\mathcal T_1$, it contains the isotypic components of $O$, which are the integrals of $\Gamma_u(O)$ against the irreducible characters of $SU(2)$, and all images $\sum_ic_i\Gamma_{u_i}$ of its spin-one component. Write $O\equiv\kappa K+B_v+D_w+Q_{01}$.
+
+\emph{Spin two.} If $Q\ne0$, then $\cF$ contains, modulo $\mathcal T_1$, the whole spin-two component, which is an irreducible real representation; in particular it contains $X_0X_1-Y_0Y_1$ and $X_0Y_1+Y_0X_1$ in every rotated frame. All TI ground states of all $h\in U_1$ are stationary under these (Lemma~\ref{lem:flat}(b)), so by Lemma~\ref{lem:spin2} in every frame they have $\omega(\sigma_0)=0$. Then $Z_0\in\cF$ is flat on $U_1$, contradicting Theorem~\ref{thm:B}. So $Q=0$.
+
+\emph{Spin one.} The real linear span of the rotation matrices is the full matrix algebra, so $\cF$ contains $B_{\mathsf Mv}+D_{\mathsf Mw}$ modulo $\mathcal T_1$ for every real $3\times3$ matrix $\mathsf M$. If $v,w$ are linearly independent, take $\mathsf Mv=e_3$, $\mathsf Mw=0$: then $Z_0\in\cF$, contradicting Theorem~\ref{thm:B}. If $v\ne0$ and $w=\beta v$, take $\mathsf Mv=n$: then $B_n+\beta D_n\in\cF$ for every unit $n$, and Lemma~\ref{lem:multiplet}, applied in the frame with third axis $n$, shows that all TI ground states over $U_1$ give zero expectation to the components of the spin-two bond operators of weight $\pm2$ about $n$; over all $n$ these span the spin-two component, which then lies in $\cF$, and the previous paragraph gives a contradiction. If $v=0\ne w$, then $D_n\in\cF$ for every $n$, all with slope zero. Choose $h\in U_1$ non-trivial and outside the null set of Lemma~\ref{lem:pureproduct}, and an ergodic TI ground state $\omega$ of $h$, an extreme point of the face of TI ground states. Lemma~\ref{lem:chirality} gives the marginal $\rho\otimes\rho$, so $e(h)=\tr((\rho\otimes\rho)h)$. If $\rho$ is pure, $\rho^{\otimes\Z}$ is a TI ground state, which the choice of $h$ excludes. If $\rho$ is not pure, write $\rho$ as the mean of a measure $\mu$ on pure states with full support, for instance $(1-|m|)$ times the invariant measure plus $|m|$ times the point mass at the pure state with Bloch vector $m/|m|$ (omitted if $m=0$). For a period $L\ge3$ and independent $\phi_j$ with law $\mu$, the mean of $\omega_\phi(h)$ is $\tr((\rho\otimes\rho)h)=e(h)$, and $\omega_\phi(h)\ge e(h)$; so $\omega_\phi(h)=e(h)$ for all pure $\phi$, and $h$ is trivial by Lemma~\ref{lem:anchored}, contrary to its choice. So $v=w=0$, and $O\equiv\kappa K$ modulo $\mathcal T_1$.
+
+If $\kappa\ne0$, then $O-\kappa K\in\mathcal T_1$, and $\delta_{O-\kappa K}=0$. Lemma~\ref{lem:flat}(b) makes every TI ground state over $U$ stationary under $O$, hence under $K$, since $\delta_O=\kappa\delta_K$. Thus $U\subseteq\mathcal S_K$, contradicting Theorem~\ref{thm:E}. Therefore $\kappa=0$ and $O$ is trivial. The statement about plateaus follows from Lemma~\ref{lem:flat}(a).
+\end{proof}
